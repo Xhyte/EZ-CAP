@@ -23,6 +23,7 @@ func _build() -> void:
 	add_child(root)
 
 	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE      # <- baru
 	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	panel.offset_left = 80
 	panel.offset_right = -80
@@ -31,11 +32,13 @@ func _build() -> void:
 	root.add_child(panel)
 
 	var margin := MarginContainer.new()
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE     # <- baru
 	for side in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 24)
 	panel.add_child(margin)
 
 	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE        # <- baru
 	margin.add_child(box)
 
 	name_label = Label.new()

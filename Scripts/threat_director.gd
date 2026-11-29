@@ -37,12 +37,20 @@ func _schedule() -> void:
 	if auto:
 		wait_timer.start(randf_range(min_wait, max_wait))
 		
+
+# Ancaman tutorial (auto = false) tidak boleh hilang: coba lagi sebentar lagi.
+func _reschedule() -> void:
+	if auto:
+		_schedule()
+	else:
+		wait_timer.start(3.0)
+
 func trigger() -> void:
 	_approach()
 
 func _approach() -> void:
 	if GameState.is_calm() or SceneManager.busy:   # dialog/pindah scene: tunda
-		_schedule()
+		_reschedule()
 		return
 	GameState.threat_active = true
 	var l = _light()
@@ -92,4 +100,4 @@ func _on_calm_changed(on: bool) -> void:
 	var l = _light()
 	if l:
 		l.restore()
-	_schedule()
+	_reschedule()

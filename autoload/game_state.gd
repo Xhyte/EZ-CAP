@@ -17,6 +17,7 @@ var threat_active := false
 var stage_selesai := 0
 var tutorial_201 := 0   # 0 = belum, 1 = ancaman terjadi, 2 = selesai
 var punya_kaset := false
+var punya_kunci := false
 var kaset_dipasang := false
 var _calm := 0    # penghitung, supaya dialog dan puzzle bisa bersamaan
 var is_dead := false
@@ -69,6 +70,7 @@ func reset() -> void:
 	stage_selesai = 0
 	tutorial_201 = 0
 	punya_kaset = false
+	punya_kunci = false
 	kaset_dipasang = false
 	_clear_state()
 
