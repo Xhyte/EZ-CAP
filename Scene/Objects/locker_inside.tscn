@@ -51,11 +51,11 @@ color = Color(1, 1, 1, 0.33333334)
 
 [node name="Eye" type="TextureRect" parent="." unique_id=1246143704]
 layout_mode = 0
-offset_left = 1230.0
-offset_top = -6.0
-offset_right = 1950.0796
-offset_bottom = 476.74768
-rotation = 1.579523
+offset_left = 1250.9999
+offset_top = -122.99997
+offset_right = 2217.2427
+offset_bottom = 678.9258
+rotation = 1.420698
 mouse_filter = 2
 texture = ExtResource("3_8uj2f")
 expand_mode = 1
@@ -86,14 +86,15 @@ layout_mode = 1
 
 [node name="MessageLabel" type="Label" parent="." unique_id=42268558]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchor_top = 0.91300005
+anchor_right = 0.53800005
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -23.0
-offset_right = 20.0
+offset_left = -69.0
+offset_top = -521.04004
+offset_right = -11.960083
+offset_bottom = -509.0
 grow_horizontal = 2
 grow_vertical = 0
 

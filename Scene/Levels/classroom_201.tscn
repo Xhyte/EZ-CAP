@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://1gg1773fcqqm"]
 
-[ext_resource type="Script" uid="uid://d1qb3m0if4b8u" path="res://Scripts/level_base.gd" id="1_5s04h"]
+[ext_resource type="Script" uid="uid://dci31sapax4ww" path="res://Scene/Levels/classroom_201.gd" id="1_s62y4"]
 [ext_resource type="Texture2D" uid="uid://bm3smbpt1pgl" path="res://Assets/kelas pintu kanan.png" id="2_l8by3"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_t4iru"]
 [ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="4_nv6cs"]
 [ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_s62y4"]
 [ext_resource type="Script" uid="uid://bee8gvrw304cp" path="res://Scripts/threat_director.gd" id="5_t4iru"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="6_l8by3"]
+[ext_resource type="Texture2D" uid="uid://2e056n7r1wo6" path="res://Assets/tape.png" id="8_204th"]
+[ext_resource type="Script" uid="uid://baa8dpbaw05v5" path="res://Scripts/closeup.gd" id="9_h0nl1"]
 
 [node name="classroom201" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -15,7 +17,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_5s04h")
+script = ExtResource("1_s62y4")
 
 [node name="Bg" type="TextureRect" parent="." unique_id=328140568]
 layout_mode = 1
@@ -42,6 +44,7 @@ offset_transform_enabled = true
 script = ExtResource("3_t4iru")
 target_scene = "uid://bkm8bmm33lji7"
 door_sound = ExtResource("4_s62y4")
+kunci_saat_ancaman = true
 
 [node name="Highlight" type="Polygon2D" parent="exitdoor" unique_id=2083641454]
 color = Color(1, 1, 1, 0.18431373)
@@ -67,17 +70,17 @@ polygon = PackedVector2Array(-20, -20, 212, 6, 210, 341, 181, 357, 180, 384, 183
 
 [node name="MessageLabel" type="Label" parent="." unique_id=1067542002]
 layout_mode = 0
-offset_left = 610.0
-offset_top = 75.0
-offset_right = 650.0
-offset_bottom = 240.0
+offset_left = 767.0
+offset_top = 397.0
+offset_right = 1152.0
+offset_bottom = 562.0
 
 [node name="TesSelesai" type="Button" parent="." unique_id=866736606]
 layout_mode = 0
-offset_left = 718.0
-offset_top = 196.0
-offset_right = 1202.0
-offset_bottom = 448.0
+offset_left = 721.0
+offset_top = 114.0
+offset_right = 1205.0
+offset_bottom = 366.0
 text = "Selesai tes"
 script = ExtResource("4_nv6cs")
 
@@ -85,6 +88,7 @@ script = ExtResource("4_nv6cs")
 script = ExtResource("5_t4iru")
 min_wait = 5.0
 max_wait = 10.0
+auto = false
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=482217352]
 layer = 5
@@ -100,3 +104,59 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="kaset" type="Control" parent="." unique_id=1571843087]
+anchors_preset = 0
+offset_left = 633.0
+offset_top = 703.0
+offset_right = 700.0
+offset_bottom = 757.0
+script = ExtResource("3_t4iru")
+
+[node name="gambarkaset" type="TextureRect" parent="kaset" unique_id=1438675390]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_204th")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseupKaset" type="CanvasLayer" parent="." unique_id=603507179]
+script = ExtResource("9_h0nl1")
+
+[node name="Dim" type="ColorRect" parent="CloseupKaset" unique_id=688972429]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.01, 0.01, 0.78431374)
+
+[node name="imagekaset" type="TextureRect" parent="CloseupKaset" unique_id=806089196]
+offset_left = 510.0
+offset_top = 140.0
+offset_right = 1410.0
+offset_bottom = 840.0
+texture = ExtResource("8_204th")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ambil" type="Button" parent="CloseupKaset" unique_id=1444925215]
+offset_left = 860.0
+offset_top = 880.0
+offset_right = 1026.0
+offset_bottom = 949.0
+text = "Ambil Kaset
+"
+
+[node name="Tutup" type="Button" parent="CloseupKaset" unique_id=989320174]
+offset_left = 1654.0
+offset_top = 931.0
+offset_right = 1748.0
+offset_bottom = 968.0
+text = "Tutup
+"

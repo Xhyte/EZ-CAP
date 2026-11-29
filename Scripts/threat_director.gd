@@ -5,6 +5,7 @@ extends Node
 @export var max_wait := 70.0
 @export var steps_time := 2.0        # jeda antara langkah dan ketukan
 @export var react_time := 5.0        # waktu sembunyi setelah ketukan
+@export var auto := true     # false = ancaman hanya muncul saat trigger() dipanggil
 @export var steps_sound: AudioStream = preload("res://Sound/Monster Footsteps 3.mp3")
 @export var knock_sound: AudioStream = preload("res://Sound/knock door.mp3")
 
@@ -33,7 +34,11 @@ func _light():
 	return get_tree().get_first_node_in_group("flicker_light")
 
 func _schedule() -> void:
-	wait_timer.start(randf_range(min_wait, max_wait))
+	if auto:
+		wait_timer.start(randf_range(min_wait, max_wait))
+		
+func trigger() -> void:
+	_approach()
 
 func _approach() -> void:
 	if GameState.is_calm() or SceneManager.busy:   # dialog/pindah scene: tunda

@@ -53,6 +53,7 @@ offset_transform_enabled = true
 script = ExtResource("3_bdtsy")
 target_scene = "uid://bkm8bmm33lji7"
 door_sound = ExtResource("4_2g4sv")
+kunci_saat_ancaman = true
 
 [node name="Highlight" type="Polygon2D" parent="exitdoor" unique_id=1210962482]
 color = Color(1, 1, 1, 0.18431373)
@@ -90,13 +91,11 @@ max_wait = 10.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1072025116]
 layer = 5
-visible = false
 script = ExtResource("6_2g4sv")
 min_wait = 3.0
 max_wait = 2.0
 
 [node name="Dark" type="ColorRect" parent="FlickerLight" unique_id=201472393]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

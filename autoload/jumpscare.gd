@@ -15,8 +15,8 @@ func play(duration := 1.0) -> void:
 	var start := image.position
 	var t := create_tween()
 	for i in 8:
-		var offset := Vector2(randf_range(-25, 25), randf_range(-25, 25))
-		t.tween_property(image, "position", start + offset, duration / 8.0)
+		var geser := Vector2(randf_range(-25, 25), randf_range(-25, 25))
+		t.tween_property(image, "position", start + geser, duration / 8.0)
 	await t.finished
 	image.position = start
 	image.visible = false

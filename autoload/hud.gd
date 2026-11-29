@@ -97,6 +97,8 @@ func _button_style(color: Color) -> StyleBoxFlat:
 	return st
 
 func _process(_delta: float) -> void:
+	if holder == null:
+		return
 	var scene := get_tree().current_scene
 	holder.visible = scene != null and not HIDDEN_SCENES.has(scene.scene_file_path)
 

@@ -7,7 +7,7 @@ extends "res://Scripts/level_base.gd"
 @export var presence_max := 18.0
 @export var qte_gap := 2.0                # jeda antar QTE
 @export var leave_time := 3.0             # lama suara langkah menjauh
-@export var eye_top := -300.0             # posisi y mata saat mulai mengintip
+@export var eye_top := -1000             # posisi y mata saat mulai mengintip
 @export var eye_bottom := 1500.0          # posisi y mata saat Mbah Yan pergi
 @export var door_sound: AudioStream = preload("res://Sound/smashing-door.mp3")
 @export var door_delay := 1.0             # jeda setelah suara pintu sebelum langkah terdengar
@@ -71,6 +71,13 @@ func start_threat() -> void:
 		return
 
 	# 2. Mbah Yan ada di kelas: mata turun pelan, QTE berulang sampai waktunya habis
+	if GameState.tutorial_201 == 1:
+		await Dialog.say([
+			[" ", "Dia di dalam kelas. Jangan bergerak."],
+			[" ", "Kalau dia mengintip, tekan Space atau klik saat jarum masuk zona putih!"],
+		])
+		if not is_inside_tree():
+			return
 	presence_left = randf_range(presence_min, presence_max)
 	eye.position.y = eye_top
 	eye.visible = true

@@ -42,6 +42,7 @@ offset_transform_enabled = true
 script = ExtResource("3_7msx0")
 target_scene = "uid://bkm8bmm33lji7"
 door_sound = ExtResource("4_2gblb")
+kunci_saat_ancaman = true
 
 [node name="Highlight" type="ColorRect" parent="exitdoor" unique_id=1675875775]
 layout_mode = 1

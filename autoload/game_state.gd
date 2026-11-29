@@ -15,6 +15,9 @@ var skillcheck_active := false
 var previous_scene := ""     # scene sebelumnya, dipakai untuk keluar dari loker
 var threat_active := false
 var stage_selesai := 0
+var tutorial_201 := 0   # 0 = belum, 1 = ancaman terjadi, 2 = selesai
+var punya_kaset := false
+var kaset_dipasang := false
 var _calm := 0    # penghitung, supaya dialog dan puzzle bisa bersamaan
 var is_dead := false
 
@@ -64,6 +67,9 @@ func game_over() -> void:
 func reset() -> void:
 	sanity = MAX_SANITY
 	stage_selesai = 0
+	tutorial_201 = 0
+	punya_kaset = false
+	kaset_dipasang = false
 	_clear_state()
 
 # Coba lagi setelah game over: sanity penuh lagi, progres stage tetap.
