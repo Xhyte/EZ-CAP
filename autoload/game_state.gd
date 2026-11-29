@@ -18,6 +18,9 @@ var stage_selesai := 0
 var tutorial_201 := 0   # 0 = belum, 1 = ancaman terjadi, 2 = selesai
 var punya_kaset := false
 var punya_kunci := false
+var senter_diberi := false
+var simon_round := 0
+var simon_seq: Array[int] = []
 var kaset_dipasang := false
 var _calm := 0    # penghitung, supaya dialog dan puzzle bisa bersamaan
 var is_dead := false
@@ -72,6 +75,9 @@ func reset() -> void:
 	punya_kaset = false
 	punya_kunci = false
 	kaset_dipasang = false
+	senter_diberi = false
+	simon_round = 0
+	simon_seq.clear()
 	_clear_state()
 
 # Coba lagi setelah game over: sanity penuh lagi, progres stage tetap.

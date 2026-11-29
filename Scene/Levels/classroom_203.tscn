@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de4nyfwkch4gw"]
 
-[ext_resource type="Script" uid="uid://d1qb3m0if4b8u" path="res://Scripts/level_base.gd" id="1_l6hep"]
+[ext_resource type="Script" uid="uid://cihsbpfdn0d8k" path="res://Scene/Levels/classroom_203.gd" id="1_e4i0w"]
 [ext_resource type="Texture2D" uid="uid://bm3smbpt1pgl" path="res://Assets/kelas pintu kanan.png" id="2_pluld"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_bdtsy"]
 [ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_2g4sv"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://bl4akki4taq8h" path="res://Scripts/flashlight.gd" id="6_7yguy"]
 [ext_resource type="Shader" uid="uid://b7gx0yomededi" path="res://Scene/Levels/classroom_203.gdshader" id="6_pluld"]
 [ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="8_6rp42"]
+[ext_resource type="Texture2D" uid="uid://buojrp2647kha" path="res://Assets/tengkorak.png" id="10_8q8tp"]
+[ext_resource type="Script" uid="uid://cc5bmyimmol2d" path="res://Scripts/simon_puzzle.gd" id="11_il274"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5h11f"]
 shader = ExtResource("6_pluld")
@@ -26,7 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l6hep")
+script = ExtResource("1_e4i0w")
 
 [node name="Bg" type="TextureRect" parent="." unique_id=767500766]
 layout_mode = 1
@@ -86,8 +88,8 @@ offset_bottom = 240.0
 
 [node name="ThreatDirector" type="Node" parent="." unique_id=1389382298]
 script = ExtResource("5_6rp42")
-min_wait = 5.0
-max_wait = 10.0
+min_wait = 10.0
+max_wait = 12.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1072025116]
 layer = 5
@@ -125,3 +127,27 @@ offset_right = 1202.0
 offset_bottom = 448.0
 text = "Selesai tes"
 script = ExtResource("8_6rp42")
+
+[node name="dummy" type="Control" parent="." unique_id=1069692296]
+anchors_preset = 0
+offset_left = 876.0
+offset_top = 441.0
+offset_right = 1204.0
+offset_bottom = 1014.0
+script = ExtResource("3_bdtsy")
+
+[node name="Gambar" type="TextureRect" parent="dummy" unique_id=1096714426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_8q8tp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SimonPuzzle" type="CanvasLayer" parent="." unique_id=479379112]
+script = ExtResource("11_il274")
+backdrop = ExtResource("10_8q8tp")

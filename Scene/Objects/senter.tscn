@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dm3woh2mwr134"]
+
+[ext_resource type="Script" uid="uid://bl4akki4taq8h" path="res://Scripts/flashlight.gd" id="1_ry8c8"]
+[ext_resource type="Shader" uid="uid://b7gx0yomededi" path="res://Scene/Levels/classroom_203.gdshader" id="2_lnfjq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5h11f"]
+shader = ExtResource("2_lnfjq")
+shader_parameter/mouse_pos = Vector2(0, 0)
+shader_parameter/rect_size = Vector2(1920, 1080)
+shader_parameter/radius = 220.0
+shader_parameter/softness = 140.0
+shader_parameter/darkness = 1.0
+shader_parameter/intensity = 1.0
+
+[node name="senter" type="CanvasLayer" unique_id=61442210]
+layer = 5
+script = ExtResource("1_ry8c8")
+
+[node name="Dark" type="ColorRect" parent="." unique_id=1563520786]
+material = SubResource("ShaderMaterial_5h11f")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

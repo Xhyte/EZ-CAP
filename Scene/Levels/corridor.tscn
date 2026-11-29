@@ -117,7 +117,7 @@ offset_bottom = -325.56006
 offset_transform_enabled = true
 script = ExtResource("3_tkr4y")
 target_scene = "uid://m33hfci23abv"
-butuh_stage = 3
+butuh_stage = 4
 door_sound = ExtResource("4_iug7f")
 
 [node name="Highlight" type="Polygon2D" parent="pintu205" unique_id=309535181]

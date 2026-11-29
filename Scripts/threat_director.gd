@@ -35,8 +35,8 @@ func _light():
 
 func _schedule() -> void:
 	if auto:
-		wait_timer.start(randf_range(min_wait, max_wait))
-		
+		var faktor := 0.5 if GameState.stage_selesai >= 3 else 1.0
+		wait_timer.start(randf_range(min_wait, max_wait) * faktor)
 
 # Ancaman tutorial (auto = false) tidak boleh hilang: coba lagi sebentar lagi.
 func _reschedule() -> void:
