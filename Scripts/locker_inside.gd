@@ -63,7 +63,7 @@ func start_threat() -> void:
 
 	# 1. Langkah makin dekat
 	if footsteps.stream:
-		footsteps.volume_db = -40.0
+		footsteps.volume_db = -20.0
 		footsteps.play()
 		create_tween().tween_property(footsteps, "volume_db", 0.0, approach_time)
 	await _wait(approach_time)

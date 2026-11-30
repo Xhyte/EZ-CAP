@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_s62y4"]
 [ext_resource type="Script" uid="uid://bee8gvrw304cp" path="res://Scripts/threat_director.gd" id="5_t4iru"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="6_l8by3"]
-[ext_resource type="Texture2D" uid="uid://2e056n7r1wo6" path="res://Assets/tape.png" id="8_204th"]
+[ext_resource type="Texture2D" uid="uid://dqlku12fbqq5a" path="res://Assets/tape.png" id="8_204th"]
 [ext_resource type="Script" uid="uid://baa8dpbaw05v5" path="res://Scripts/closeup.gd" id="9_h0nl1"]
 [ext_resource type="Texture2D" uid="uid://ddky4x6o0vfhu" path="res://Assets/kunci.png" id="9_xid46"]
 

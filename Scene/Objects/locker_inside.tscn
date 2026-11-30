@@ -27,28 +27,6 @@ mouse_filter = 2
 texture = ExtResource("2_pxyhb")
 expand_mode = 1
 
-[node name="ExitSlit" type="Control" parent="." unique_id=626441903]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 902.0
-offset_right = -902.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2_c5qj3")
-go_back = true
-
-[node name="Highlight" type="ColorRect" parent="ExitSlit" unique_id=954561228]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(1, 1, 1, 0.33333334)
-
 [node name="Eye" type="TextureRect" parent="." unique_id=1246143704]
 layout_mode = 0
 offset_left = 1250.9999
@@ -80,6 +58,37 @@ offset_left = 1018.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Gelap" type="ColorRect" parent="." unique_id=1117489629]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3137255)
+
+[node name="ExitSlit" type="Control" parent="." unique_id=626441903]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 902.0
+offset_right = -902.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_c5qj3")
+go_back = true
+
+[node name="Highlight" type="ColorRect" parent="ExitSlit" unique_id=954561228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.33333334)
 
 [node name="Skillcheck" parent="." unique_id=1604804090 instance=ExtResource("3_c1mcc")]
 layout_mode = 1

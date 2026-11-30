@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_0gwvm"]
 [ext_resource type="Script" uid="uid://bee8gvrw304cp" path="res://Scripts/threat_director.gd" id="4_5vwhi"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="5_ae1xd"]
-[ext_resource type="Texture2D" uid="uid://dl0hd7akot1o0" path="res://Assets/radio.png" id="5_yccch"]
+[ext_resource type="Texture2D" uid="uid://clt6p46whb0n5" path="res://Assets/radio.png" id="5_yccch"]
 [ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="6_v4k12"]
 [ext_resource type="Script" uid="uid://blmkppqw76bvb" path="res://Scripts/angklung_puzzle.gd" id="8_etdsa"]
 [ext_resource type="AudioStream" uid="uid://blvistr0dkqxj" path="res://Sound/nada_angklung/do.mp3" id="9_teis1"]
@@ -18,8 +18,10 @@
 [ext_resource type="AudioStream" uid="uid://s1yeq6e8ofb4" path="res://Sound/nada_angklung/si.mp3" id="15_ruqun"]
 [ext_resource type="AudioStream" uid="uid://5n4ou682cmwy" path="res://Sound/nada_angklung/doo.mp3" id="16_f3ca2"]
 [ext_resource type="AudioStream" uid="uid://bng8abu1x04cc" path="res://Sound/nada_angklung/tape.mp3" id="17_jjpku"]
-[ext_resource type="Texture2D" uid="uid://dhjlnpww3ffgq" path="res://Assets/angklung.png" id="18_5xnig"]
 [ext_resource type="Script" uid="uid://baa8dpbaw05v5" path="res://Scripts/closeup.gd" id="20_xf2fl"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yccch"]
+load_path = "res://.godot/imported/angklung.png-a2a960a52f53bcbe08de86fd6cc80469.ctex"
 
 [node name="classroom202" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -149,7 +151,7 @@ script = ExtResource("6_v4k12")
 script = ExtResource("8_etdsa")
 notes = Array[AudioStream]([ExtResource("9_teis1"), ExtResource("10_jjpku"), ExtResource("11_5xnig"), ExtResource("12_yccch"), ExtResource("13_xf2fl"), ExtResource("14_2xknf"), ExtResource("15_ruqun"), ExtResource("16_f3ca2")])
 melody_sound = ExtResource("17_jjpku")
-backdrop = ExtResource("18_5xnig")
+backdrop = SubResource("CompressedTexture2D_yccch")
 
 [node name="CloseupRadio" type="CanvasLayer" parent="." unique_id=2115906738]
 script = ExtResource("20_xf2fl")
@@ -206,6 +208,6 @@ offset_left = 15.0
 offset_top = -15.0
 offset_right = 216.0
 offset_bottom = 149.0
-texture = ExtResource("18_5xnig")
+texture = SubResource("CompressedTexture2D_yccch")
 expand_mode = 1
 stretch_mode = 5

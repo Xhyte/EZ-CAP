@@ -7,7 +7,7 @@ signal solved
 
 @export var backdrop: Texture2D                       # gambar skeleton besar
 @export var beep: AudioStream                         # suara pendek (opsional)
-@export var round_lengths: Array[int] = [3, 5, 7]     # panjang urutan tiap ronde
+@export var round_lengths: Array[int] = [3, 5, 6]     # panjang urutan tiap ronde
 @export var show_gap := 0.45                          # jeda antar bagian yang menyala
 @export var wrong_sanity := 5
 @export var free_mistakes := 3
@@ -188,7 +188,7 @@ func _on_part(i: int) -> void:
 		mistakes += 1
 		playing = true
 		if mistakes > free_mistakes:
-			info.text = "Salah... tulangnya bergetar."
+			info.text = "Salah..."
 			GameState.lose_sanity(wrong_sanity)
 		else:
 			info.text = "Bukan itu. Perhatikan lagi."
