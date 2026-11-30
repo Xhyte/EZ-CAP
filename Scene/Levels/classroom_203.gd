@@ -1,11 +1,11 @@
 extends "res://Scripts/level_base.gd"
 
-@onready var dummy = $dummy
+@onready var tabung = $tabung
 @onready var puzzle = $SimonPuzzle
 
 func _ready() -> void:
 	super()
-	dummy.clicked.connect(_on_dummy)
+	tabung.clicked.connect(_on_tabung)
 	puzzle.solved.connect(_on_solved)
 	if not GameState.senter_diberi:
 		_beri_senter()
@@ -18,9 +18,9 @@ func _beri_senter() -> void:
 		["Ez", "Klik kanan untuk menyalakan senter."],
 	])
 
-func _on_dummy() -> void:
+func _on_tabung() -> void:
 	if GameState.stage_selesai >= 3:
-		show_message("Dummy itu sudah diam.")
+		show_message("Ramuannya sudah jadi.")
 	else:
 		puzzle.open()
 

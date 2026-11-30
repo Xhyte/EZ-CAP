@@ -10,6 +10,7 @@
 [ext_resource type="Shader" uid="uid://b7gx0yomededi" path="res://Scene/Levels/classroom_203.gdshader" id="6_pluld"]
 [ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="8_6rp42"]
 [ext_resource type="Texture2D" uid="uid://buojrp2647kha" path="res://Assets/tengkorak.png" id="10_8q8tp"]
+[ext_resource type="Texture2D" uid="uid://duogdcitfjyph" path="res://Assets/Tabung kimia.webp" id="11_8q8tp"]
 [ext_resource type="Script" uid="uid://cc5bmyimmol2d" path="res://Scripts/simon_puzzle.gd" id="11_il274"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5h11f"]
@@ -149,6 +150,30 @@ texture = ExtResource("10_8q8tp")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="tabung" type="Control" parent="." unique_id=1899082351]
+anchors_preset = 0
+offset_left = 434.0
+offset_top = 560.0
+offset_right = 583.0
+offset_bottom = 644.0
+script = ExtResource("3_bdtsy")
+
+[node name="Gambar" type="TextureRect" parent="tabung" unique_id=1258131706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -154.0
+offset_top = -36.0
+offset_right = 156.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_8q8tp")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="SimonPuzzle" type="CanvasLayer" parent="." unique_id=479379112]
 script = ExtResource("11_il274")
-backdrop = ExtResource("10_8q8tp")
+backdrop = ExtResource("11_8q8tp")

@@ -11,15 +11,12 @@ signal solved
 @export var show_gap := 0.45                          # jeda antar bagian yang menyala
 @export var wrong_sanity := 5
 @export var free_mistakes := 3
-@export var part_names: Array[String] = ["Kepala", "Dada", "Tangan kiri", "Tangan kanan", "Kaki kiri", "Kaki kanan"]
+@export var part_names: Array[String] = ["Tabung Reaksi", "Erlenmeyer", "Tabung Labu BUlat"]
 # Posisi tiap bagian di gambar asli (piksel).
 @export var part_rects: Array[Rect2] = [
-	Rect2(265, 5, 125, 165),     # kepala
-	Rect2(215, 205, 245, 240),   # dada
-	Rect2(50, 235, 160, 475),    # tangan kiri (kiri layar)
-	Rect2(460, 235, 160, 475),   # tangan kanan (kanan layar)
-	Rect2(225, 600, 125, 590),   # kaki kiri
-	Rect2(350, 600, 100, 590),   # kaki kanan
+	Rect2(50, 270, 120, 440),    # tabung reaksi
+	Rect2(170, 295, 375, 410),   # erlenmeyer
+	Rect2(550, 285, 280, 470),   # labu bulat
 ]
 
 const SHOW_SIZE := 880.0     # tinggi gambar di layar
@@ -93,7 +90,7 @@ func _build_image_parts() -> void:
 	for i in part_rects.size():
 		var r := part_rects[i]
 		var t := ColorRect.new()
-		t.color = Color(1, 0.85, 0.4, 0.0)      # alpha 0 = tak terlihat (ubah ke 0.3 untuk mengecek posisi)
+		t.color = Color(1, 0.85, 0.4, 0.0)      # alpha 0 = tak terlihat ...
 		t.position = r.position * s
 		t.size = r.size * s
 		t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
