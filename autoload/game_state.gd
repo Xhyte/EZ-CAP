@@ -24,6 +24,14 @@ var simon_seq: Array[int] = []
 var ronde_204 := 0
 var kertas_dilihat := false
 var kaset_dipasang := false
+var punya_balok := false
+var balok_rot: Array[int] = []
+var balok_terpasang := false
+var box_terbuka := false
+var relief_punya: Array[bool] = [false, false, false, false, false, false, false, false, false]
+var relief_pos: Array[Vector2] = []
+var relief_pas: Array[bool] = [false, false, false, false, false, false, false, false, false]
+var topi_terbuka := false
 var _calm := 0    # penghitung, supaya dialog dan puzzle bisa bersamaan
 var is_dead := false
 
@@ -82,6 +90,14 @@ func reset() -> void:
 	simon_seq.clear()
 	ronde_204 = 0
 	kertas_dilihat = false
+	punya_balok = false
+	balok_rot.clear()
+	balok_terpasang = false
+	box_terbuka = false
+	relief_punya.fill(false)
+	relief_pos.clear()
+	relief_pas.fill(false)
+	topi_terbuka = false
 	_clear_state()
 
 # Coba lagi setelah game over: sanity penuh lagi, progres stage tetap.

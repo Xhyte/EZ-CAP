@@ -1,12 +1,34 @@
 [gd_scene format=3 uid="uid://m33hfci23abv"]
 
-[ext_resource type="Script" uid="uid://d1qb3m0if4b8u" path="res://Scripts/level_base.gd" id="1_lin3h"]
+[ext_resource type="Script" uid="uid://cuoeo68isax4g" path="res://Scene/Levels/classroom_205.gd" id="1_v214o"]
 [ext_resource type="Texture2D" uid="uid://bx2j8ddc3uw6i" path="res://Assets/kelas pintu kiri.png" id="2_7msx0"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_7msx0"]
 [ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_2gblb"]
 [ext_resource type="Script" uid="uid://bee8gvrw304cp" path="res://Scripts/threat_director.gd" id="4_k1vjd"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="5_2gblb"]
 [ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="6_k1vjd"]
+[ext_resource type="Texture2D" uid="uid://4d16ah6uaftj" path="res://Assets/boxbatusementara.png" id="8_w626u"]
+[ext_resource type="Texture2D" uid="uid://beqxpb3rmjxu8" path="res://Assets/01.jpeg" id="9_38i4h"]
+[ext_resource type="Script" uid="uid://dcf73syttyvcg" path="res://Scripts/balok_puzzle.gd" id="10_38i4h"]
+[ext_resource type="Texture2D" uid="uid://cabbn7f8hcg5y" path="res://Assets/00.jpeg" id="11_v214o"]
+[ext_resource type="Texture2D" uid="uid://dkf6f4mw34cc2" path="res://Assets/02.jpeg" id="12_we4xe"]
+[ext_resource type="Texture2D" uid="uid://bujrfth3v5eik" path="res://Assets/3.jpeg" id="13_l8da1"]
+[ext_resource type="Texture2D" uid="uid://dm56am7ku2vhu" path="res://Assets/4.jpeg" id="14_m0nxd"]
+[ext_resource type="Texture2D" uid="uid://dav1wqekg1w6s" path="res://Assets/5.jpeg" id="15_pdru0"]
+[ext_resource type="Texture2D" uid="uid://dtt83u8x1d7xm" path="res://Assets/6.jpeg" id="16_sifq0"]
+[ext_resource type="Texture2D" uid="uid://dgupjvcmnf8b" path="res://Assets/7.jpeg" id="17_glc2y"]
+[ext_resource type="Texture2D" uid="uid://bnpm66jnmgn0p" path="res://Assets/8.jpeg" id="18_ktc2c"]
+[ext_resource type="Texture2D" uid="uid://52l2a0atgskt" path="res://Assets/relief_topi/01.png" id="19_we4xe"]
+[ext_resource type="Texture2D" uid="uid://dyud6lsj53bd0" path="res://Assets/relief_topi/02.png" id="20_w6esg"]
+[ext_resource type="Texture2D" uid="uid://643b33buvwhj" path="res://Assets/relief_topi/03.png" id="21_cy5m4"]
+[ext_resource type="Texture2D" uid="uid://eltmqd8hb1iw" path="res://Assets/relief_topi/04.png" id="22_nwiy0"]
+[ext_resource type="Texture2D" uid="uid://sc3c2aoj5725" path="res://Assets/relief_topi/05.png" id="23_aods2"]
+[ext_resource type="Texture2D" uid="uid://dhistdwkjm68d" path="res://Assets/relief_topi/06.png" id="24_e64fn"]
+[ext_resource type="Texture2D" uid="uid://bs7uk58aonxe7" path="res://Assets/relief_topi/07.png" id="25_0hs2l"]
+[ext_resource type="Texture2D" uid="uid://ds6phrhgsw66y" path="res://Assets/relief_topi/08.png" id="26_ihisq"]
+[ext_resource type="Texture2D" uid="uid://b72abu07xl6mb" path="res://Assets/relief_topi/09.png" id="27_rhu10"]
+[ext_resource type="Script" uid="uid://dsqnahkc3xaqm" path="res://Scripts/topi_puzzle.gd" id="28_cy5m4"]
+[ext_resource type="Texture2D" uid="uid://c28gtjglaau8h" path="res://Assets/topi.png" id="29_nwiy0"]
 
 [node name="classroom205" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -15,7 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_lin3h")
+script = ExtResource("1_v214o")
 
 [node name="Bg" type="TextureRect" parent="." unique_id=328140568]
 layout_mode = 1
@@ -44,19 +66,9 @@ target_scene = "uid://bkm8bmm33lji7"
 door_sound = ExtResource("4_2gblb")
 kunci_saat_ancaman = true
 
-[node name="Highlight" type="ColorRect" parent="exitdoor" unique_id=1675875775]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = 26.0
-offset_right = -8.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(1, 1, 1, 0.5686275)
+[node name="Highlight" type="Polygon2D" parent="exitdoor" unique_id=728527397]
+color = Color(1, 1, 1, 0.18431373)
+polygon = PackedVector2Array(-7, -29, 182, 43, 178, 502, 128, 519, 4, 518, -12, 528)
 
 [node name="locker" type="Control" parent="." unique_id=194225145]
 layout_mode = 1
@@ -72,19 +84,9 @@ offset_transform_enabled = true
 script = ExtResource("3_7msx0")
 target_scene = "uid://b0u7tbleker3o"
 
-[node name="Highlight" type="ColorRect" parent="locker" unique_id=1768304842]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = 4.0
-offset_right = -1.0
-offset_bottom = -10.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(1, 1, 1, 0.5686275)
+[node name="Highlight" type="Polygon2D" parent="locker" unique_id=1784190977]
+color = Color(1, 1, 1, 0.18431373)
+polygon = PackedVector2Array(-6, 2, 226, -25, 218, 490, 149, 490, -1, 429)
 
 [node name="MessageLabel" type="Label" parent="." unique_id=1159124884]
 layout_mode = 0
@@ -95,11 +97,12 @@ offset_bottom = 240.0
 
 [node name="ThreatDirector" type="Node" parent="." unique_id=572305167]
 script = ExtResource("4_k1vjd")
-min_wait = 5.0
-max_wait = 10.0
+min_wait = 30.0
+max_wait = 50.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1784295657]
 layer = 5
+visible = false
 script = ExtResource("5_2gblb")
 min_wait = 3.0
 max_wait = 2.0
@@ -114,6 +117,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="TesSelesai" type="Button" parent="." unique_id=1707381255]
+visible = false
 layout_mode = 0
 offset_left = 718.0
 offset_top = 196.0
@@ -121,3 +125,283 @@ offset_right = 1202.0
 offset_bottom = 448.0
 text = "Selesai tes"
 script = ExtResource("6_k1vjd")
+
+[node name="box_batu" type="Control" parent="." unique_id=481395538]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="box_batu" unique_id=1599313676]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 20.475
+anchor_top = 12.750001
+anchor_right = 24.325
+anchor_bottom = 15.825001
+offset_top = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_w626u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="balok_hilang" type="Control" parent="." unique_id=1883301552]
+anchors_preset = 0
+offset_left = 328.0
+offset_top = 733.0
+offset_right = 410.0
+offset_bottom = 818.0
+mouse_filter = 2
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="balok_hilang" unique_id=1900904072]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.049
+anchor_bottom = 0.66
+offset_right = 0.03099823
+offset_bottom = -0.040000916
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_38i4h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BalokPuzzle" type="CanvasLayer" parent="." unique_id=1591983941]
+script = ExtResource("10_38i4h")
+balok_gambar = Array[Texture2D]([ExtResource("11_v214o"), ExtResource("9_38i4h"), ExtResource("12_we4xe"), ExtResource("13_l8da1"), ExtResource("14_m0nxd"), ExtResource("15_pdru0"), ExtResource("16_sifq0"), ExtResource("17_glc2y"), ExtResource("18_ktc2c")])
+
+[node name="box_topi" type="Control" parent="." unique_id=611544269]
+anchors_preset = 0
+offset_left = 43.0
+offset_top = 835.0
+offset_right = 256.0
+offset_bottom = 1044.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="box_topi" unique_id=1674549916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_w626u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_0" type="Control" parent="." unique_id=273584863]
+anchors_preset = 0
+offset_left = 17.0
+offset_top = 322.0
+offset_right = 52.0
+offset_bottom = 368.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_0" unique_id=1817596426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_we4xe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_1" type="Control" parent="." unique_id=1685093539]
+anchors_preset = 0
+offset_left = 303.0
+offset_top = 536.0
+offset_right = 338.0
+offset_bottom = 582.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_1" unique_id=2046997872]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("20_w6esg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_2" type="Control" parent="." unique_id=2054502106]
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 422.0
+offset_right = 62.0
+offset_bottom = 468.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_2" unique_id=921806092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("21_cy5m4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_3" type="Control" parent="." unique_id=1958974075]
+anchors_preset = 0
+offset_left = 346.0
+offset_top = 227.0
+offset_right = 381.0
+offset_bottom = 273.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_3" unique_id=1584396007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -111.0
+offset_top = 12.0
+offset_right = 48.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("22_nwiy0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_4" type="Control" parent="." unique_id=1342948560]
+anchors_preset = 0
+offset_left = 421.0
+offset_top = 368.0
+offset_right = 456.0
+offset_bottom = 414.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_4" unique_id=1743418843]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -17.0
+offset_right = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("23_aods2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_5" type="Control" parent="." unique_id=1998961057]
+anchors_preset = 0
+offset_left = 429.0
+offset_top = 279.0
+offset_right = 464.0
+offset_bottom = 325.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_5" unique_id=916755626]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("24_e64fn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_6" type="Control" parent="." unique_id=1121282991]
+anchors_preset = 0
+offset_left = 290.0
+offset_top = 274.0
+offset_right = 325.0
+offset_bottom = 320.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_6" unique_id=703057246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -37.0
+offset_right = 48.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("25_0hs2l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_7" type="Control" parent="." unique_id=93048909]
+anchors_preset = 0
+offset_left = 297.0
+offset_top = 364.0
+offset_right = 332.0
+offset_bottom = 410.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_7" unique_id=438910870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -27.0
+offset_right = 49.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("26_ihisq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="kepingan_8" type="Control" parent="." unique_id=1668187736]
+anchors_preset = 0
+offset_left = 311.0
+offset_top = 462.0
+offset_right = 346.0
+offset_bottom = 508.0
+script = ExtResource("3_7msx0")
+
+[node name="Gambar" type="TextureRect" parent="kepingan_8" unique_id=170394143]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -23.0
+offset_right = 38.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("27_rhu10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TopiPuzzle" type="CanvasLayer" parent="." unique_id=1190253287]
+script = ExtResource("28_cy5m4")
+backdrop = ExtResource("29_nwiy0")
+kepingan_gambar = Array[Texture2D]([ExtResource("19_we4xe"), ExtResource("20_w6esg"), ExtResource("21_cy5m4"), ExtResource("22_nwiy0"), ExtResource("23_aods2"), ExtResource("24_e64fn"), ExtResource("25_0hs2l"), ExtResource("26_ihisq"), ExtResource("27_rhu10")])
