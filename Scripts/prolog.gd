@@ -19,19 +19,40 @@ const CHAR_TOP := 80.0
 # bg: "" = layar hitam | "kelas" | "lorong"
 # dark: 0..1 seberapa gelap | hum: dengung lampu (kalau tidak ditulis, tetap seperti sebelumnya)
 # char: "" | "karani" | "ez"
+# Beat prolog, dipadatkan ke adegan visual yang tersedia.
 const SLIDES := [
-	{"text": "Kuliah hari itu panjang. Terlalu panjang.",
-		"bg": "", "hum": true},
-	{"text": "Karani tidak ingat kapan matanya terpejam.",
-		"bg": ""},
-	{"text": "Saat terbangun, tidak ada suara. Tidak ada siapa-siapa.",
-		"bg": "kelas", "dark": 0.35, "char": "karani"},
-	{"text": "Lampu padam. Hanya cahaya bulan yang masuk lewat jendela.",
-		"bg": "kelas", "dark": 0.7, "hum": false},
-	{"text": "Kampus ini seharusnya ramai. Malam ini, ia terasa menahan napas.",
-		"bg": "lorong", "dark": 0.5},
-	{"text": "Lalu, dari bangku paling belakang, ada yang berbisik: \"Akhirnya kamu bangun.\"",
-		"bg": "kelas", "dark": 0.65, "char": "ez"},
+	{"text": "Kuliah hari itu panjang. Terlalu panjang.", "bg": "", "hum": true},
+	{"text": "Karani menunggu kelas berikutnya di Kelas 201.", "bg": ""},
+	{"speaker": "Kara", "text": "Kapan sih dosennya dateng...", "bg": ""},
+	{"text": "Kelopak matanya terasa berat. Ia memejamkan mata sebentar.", "bg": ""},
+	{"text": "Karani tidak ingat kapan matanya terpejam.", "bg": ""},
+	{"text": "Saat terbangun, kelas sudah kosong.", "bg": "kelas", "dark": 0.35, "char": "karani", "hum": false},
+	{"speaker": "Kara", "text": "Eh... udah bubar?", "bg": "kelas", "dark": 0.35, "char": "karani"},
+	{"text": "Bangku-bangku kosong. Tas dan buku masih tertinggal, tapi debu menutupi ruangan.", "bg": "kelas", "dark": 0.6, "char": "karani"},
+	{"speaker": "Kara", "text": "Jam berapa sih ini...", "bg": "kelas", "dark": 0.7, "char": "karani"},
+	{"text": "Jam di HP berhenti di 03.00. Tidak ada sinyal. Tidak ada notifikasi.", "bg": "kelas", "dark": 0.72, "char": "karani"},
+	{"speaker": "Kara", "text": "Halo...? Ada orang?", "bg": "kelas", "dark": 0.72, "char": "karani"},
+	{"text": "Kopi di meja berhenti mengepul. Seolah baru saja ada yang meniupnya.", "bg": "kelas", "dark": 0.78, "char": "karani"},
+	{"text": "Bangku paling belakang tadi kosong. Kara yakin.", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Akhirnya kamu bangun.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "S-siapa di situ?!", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Pelan-pelan. Nanti yang lain ikut bangun.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Yang... lain?", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Becanda. Anggep aja gitu.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Kamu siapa? Ini kampus, bukan tempat main.", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Ez.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Ez, kamu ngapain di sini malem-malem?", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Nungguin kamu.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Aku?", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Dari kamu masuk ke sini.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Masuk apanya? Aku di kelas dari tadi. Aku cuma merem sebentar!", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Di sini nggak ada yang namanya sebentar.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Aku mau pulang.", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Iya. Makanya aku di sini.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Ez", "text": "Aku bakal nemenin kamu keluar. Nggak usah takut. Aku pelindungmu. Setidaknya buat sekarang.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "'Buat sekarang' itu maksudnya apa?", "bg": "kelas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Yang penting kamu nggak sendirian.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Ez", "text": "Kita mulai dari sini.", "bg": "kelas", "dark": 0.82, "char": "ez"},
 ]
 
 var _bg_front: TextureRect
@@ -42,6 +63,7 @@ var _dark: ColorRect
 var _char: TextureRect
 var _char_key := ""
 var _char_tween: Tween
+var _speaker_label: Label
 var _label: Label
 var _hum: AudioStreamPlayer
 var _hum_on := false
@@ -97,28 +119,38 @@ func _build() -> void:
 	add_child(_dark)
 
 	var strip := ColorRect.new()
-	strip.color = Color(0, 0, 0, 0.55)
-	strip.position = Vector2(0, 860)
-	strip.size = Vector2(SCREEN.x, 220)
+	strip.color = Color(0, 0, 0, 0.68)
+	strip.position = Vector2(0, 820)
+	strip.size = Vector2(SCREEN.x, 260)
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(strip)
 
 	_label = Label.new()
-	_label.position = Vector2(160, 885)
-	_label.size = Vector2(1600, 170)
+	_speaker_label = Label.new()
+	_speaker_label.position = Vector2(160, 830)
+	_speaker_label.size = Vector2(1600, 42)
+	_speaker_label.add_theme_font_size_override("font_size", 30)
+	_speaker_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.5))
+	_speaker_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_speaker_label.add_theme_constant_override("outline_size", 6)
+	_speaker_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_speaker_label)
+
+	_label.position = Vector2(160, 870)
+	_label.size = Vector2(1600, 165)
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("font_size", 44)
+	_label.add_theme_font_size_override("font_size", 40)
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_label.add_theme_constant_override("outline_size", 8)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_label)
 
 	var hint := Label.new()
-	hint.text = "klik untuk lanjut"
-	hint.position = Vector2(SCREEN.x - 360, 1035)
-	hint.size = Vector2(320, 30)
+	hint.text = "klik / Space untuk lanjut"
+	hint.position = Vector2(SCREEN.x - 440, 1035)
+	hint.size = Vector2(400, 30)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hint.add_theme_font_size_override("font_size", 22)
 	hint.modulate.a = 0.3
@@ -199,6 +231,8 @@ func _show_slide(i: int) -> void:
 	create_tween().tween_property(_dark, "color:a", float(s.get("dark", 0.0)), 1.5)
 	_set_char(s.get("char", ""))
 	_set_hum(s.get("hum", _hum_on))
+	_speaker_label.text = s.get("speaker", "")
+	_speaker_label.visible = not _speaker_label.text.is_empty()
 
 	var text: String = s["text"]
 	_label.text = text

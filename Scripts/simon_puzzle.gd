@@ -4,6 +4,7 @@ extends CanvasLayer
 # (Mbah Yan datang) atau pemain pindah ke loker.
 
 signal solved
+signal wrong_answer
 
 @export var backdrop: Texture2D                       # gambar skeleton besar
 @export var beep: AudioStream                         # suara pendek (opsional)
@@ -183,6 +184,7 @@ func _on_part(i: int) -> void:
 	var k := input.size() - 1
 	if input[k] != seq[k]:
 		mistakes += 1
+		wrong_answer.emit()
 		playing = true
 		if mistakes > free_mistakes:
 			info.text = "Salah..."

@@ -7,15 +7,30 @@ func _ready() -> void:
 	super()
 	tabung.clicked.connect(_on_tabung)
 	puzzle.solved.connect(_on_solved)
+	puzzle.wrong_answer.connect(_on_wrong_answer)
+	if not GameState.narrative_flags.has("203_intro"):
+		GameState.narrative_flags["203_intro"] = true
+		await _intro_lab()
 	if not GameState.senter_diberi:
-		_beri_senter()
+		await _beri_senter()
+
+func _intro_lab() -> void:
+	await get_tree().create_timer(0.3).timeout
+	await Dialog.say([
+		["", "Lab itu gelap. Di meja, beberapa tabung berisi cairan keruh."],
+		["Karani", "Ez... aku nggak bisa lihat apa-apa."],
+		["Ez", "Kamu bawa cahaya sendiri."],
+	])
 
 func _beri_senter() -> void:
 	await get_tree().create_timer(0.6).timeout
 	GameState.senter_diberi = true
 	await Dialog.say([
-		["Ez", "Gelap sekali di sini. Pakai ini."],
-		["Ez", "Klik kanan untuk menyalakan senter."],
+		["Ez", "Pakai ini. Klik kanan untuk menyalakan atau mematikan senter."],
+		["Karani", "Ini lab apa? Biologi?"],
+		["Ez", "Dulu yang ngajar di sini sering lembur."],
+		["Karani", "Dosen?"],
+		["Ez", "Dosen yang nggak pernah pulang."],
 	])
 
 func _on_tabung() -> void:
@@ -28,6 +43,19 @@ func _on_solved() -> void:
 	GameState.selesaikan_stage(3)
 	await $FlickerLight.flicker_now()
 	await Dialog.say([
-		["Ez", "Lampunya... semua padam."],
-		["Ez", "Jangan lepas senter. Dia lebih sering datang kalau gelap."],
+		["", "Semua tabung menyala bersamaan. Untuk pertama kalinya, suasana lab terasa tenang."],
+		["Karani", "Selesai..."],
+		["Ez", "Untuk sekarang. Tetap pegang sentermu. Dia lebih sering datang kalau gelap."],
+		["Karani", "Siapa yang kamu maksud?"],
+		["Ez", "Nanti."],
+	])
+
+func _on_wrong_answer() -> void:
+	if GameState.narrative_flags.has("203_wrong_once"):
+		return
+	GameState.narrative_flags["203_wrong_once"] = true
+	await Dialog.say([
+		["Mbak Asha", "Bukan... bukan itu. Kamu bukan anakku."],
+		["Karani", "Ez, dia pikir aku anaknya?"],
+		["Ez", "Dia nggak melihatmu. Coba lagi."],
 	])

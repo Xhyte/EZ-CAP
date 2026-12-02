@@ -13,6 +13,7 @@ func go_to(path: String, duration := 0.4, hold := 0.0, sound: AudioStream = null
 	if busy:
 		return                       # cegah klik ganda saat transisi
 	busy = true
+	Dialog.cancel()
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
 
 	if sound:

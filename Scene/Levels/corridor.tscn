@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bokb4kvivet60" path="res://Assets/Coridor.png" id="2_krmui"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_tkr4y"]
 [ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_iug7f"]
+[ext_resource type="Script" path="res://Scene/Levels/corridor.gd" id="5_corridor"]
 
 [node name="Corridor" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -12,7 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_5bp0l")
+script = ExtResource("5_corridor")
 
 [node name="Bg" type="TextureRect" parent="." unique_id=328140568]
 layout_mode = 1

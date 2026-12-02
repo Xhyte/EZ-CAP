@@ -2,6 +2,7 @@ extends CanvasLayer
 # Puzzle 202: dengarkan melodi dari kaset, lalu ulangi di angklung.
 
 signal solved
+signal wrong_answer
 
 @export var notes: Array[AudioStream] = []      # 8 file: do re mi fa sol la si do tinggi
 @export var melody_sound: AudioStream           # rekaman melodi (isi kaset)
@@ -184,6 +185,7 @@ func _on_tube(i: int) -> void:
 	if input[last] != melody[last]:
 		mistakes += 1
 		input.clear()
+		wrong_answer.emit()
 		if mistakes > free_mistakes:
 			info.text = "Salah... nadanya sumbang."
 			GameState.lose_sanity(wrong_sanity)

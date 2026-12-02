@@ -22,9 +22,15 @@ func _ready() -> void:
 func _awal() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await Dialog.say([
-		["Ez", "Jangan panik. Kita harus keluar dari gedung ini."],
-		["Karani", "Kamu siapa? Kenapa kampus sepi begini?"],
-		["Ez", "Nanti kujelaskan. Cari dulu sesuatu di ruangan ini."],
+		["", "Bangku-bangku tertata rapi. Kelas itu terasa lebih dingin daripada yang Kara ingat."],
+		["Karani", "Ini kelasku. Tempat dudukku. Kenapa dingin banget?"],
+		["Ez", "Udah lama nggak ada yang duduk."],
+		["Karani", "Tapi baru tadi sore..."],
+		["Ez", "Tadi sore menurut siapa?"],
+		["Karani", "Itu... lemari kebuka sendiri, ya?"],
+		["Ez", "Dari tadi udah begitu. Inget-inget posisinya."],
+		["Karani", "Kenapa? Ada apa di situ?"],
+		["Ez", "Nanti juga tau sendiri. Untuk sekarang, cari jalan keluar dulu."],
 	])
 
 func _ambil_kaset() -> void:
@@ -33,23 +39,43 @@ func _ambil_kaset() -> void:
 	closeup_kaset.close()
 	show_message("Kaset didapat.")
 	if GameState.tutorial_201 == 0:
+		await Dialog.say([
+			["", "Label kaset itu hampir luntur. Hanya pesannya yang masih terbaca: 'dengarkan sampai habis'."],
+			["Karani", "Kaset apa ini? Ada huruf R di sudutnya."],
+			["Ez", "Bawa saja. Nanti kita dengarkan."],
+		])
 		await get_tree().create_timer(2.0).timeout
 		GameState.tutorial_201 = 1
 		$ThreatDirector.trigger()
 
 func _ambil_kunci() -> void:
+	if GameState.punya_kunci:
+		return
 	GameState.punya_kunci = true
 	kunci.visible = false
 	show_message("Kunci didapat.")
 	_cek_stage1()
 	await Dialog.say([
-		["Ez", "Kunci itu... mungkin untuk pintu kelas sebelah."],
+		["", "Angka 202 tergores di gantungan kunci itu. Kuncinya masih hangat."],
+		["Karani", "Ini... tadi nggak ada di sini."],
+		["Ez", "Ada. Tadi kamu belum lihat."],
+		["Karani", "Punya siapa?"],
+		["Ez", "Punya yang udah nggak butuh."],
+		["Ez", "Kunci itu mungkin untuk pintu kelas sebelah. Kamu bisa."],
 	])
 
 func _setelah_loker() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await Dialog.say([
-		["Ez", "Itu tadi dia. Kalau lampu berkedip, sembunyi."],
+		["", "Kara keluar dengan lutut gemetar. Kelas itu tidak berubah, tapi rasanya baru saja mengenalnya."],
+		["Karani", "Itu tadi... apa?"],
+		["Ez", "Yang punya rumah. Kita cuma numpang."],
+		["Ez", "Kalau ketukannya bunyi, jangan dilawan. Cari lemari."],
+		["Karani", "Aku nggak sanggup, Ez."],
+		["Ez", "Sanggup. Tadi kamu udah ngelakuinnya."],
+		["Karani", "Kok kamu tenang banget sih?! Kamu bilang mau ngelindungin aku!"],
+		["Ez", "Iya. Dari yang bisa kulawan. Yang tadi bukan."],
+		["Ez", "Tadi itu baru permulaan. Berdiri dulu. Pelan-pelan."],
 	])
 	GameState.tutorial_201 = 2
 	_cek_stage1()

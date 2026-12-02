@@ -14,6 +14,12 @@ func _ready() -> void:
 		fl.start_on = true
 		add_child(fl)
 
+func say_once(key: String, lines: Array) -> void:
+	if GameState.narrative_flags.has(key):
+		return
+	GameState.narrative_flags[key] = true
+	await Dialog.say(lines)
+
 func show_message(text: String) -> void:
 	if _tween:
 		_tween.kill()

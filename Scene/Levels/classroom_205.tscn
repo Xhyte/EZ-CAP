@@ -102,7 +102,6 @@ max_wait = 50.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1784295657]
 layer = 5
-visible = false
 script = ExtResource("5_2gblb")
 min_wait = 3.0
 max_wait = 2.0

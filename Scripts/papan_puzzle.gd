@@ -3,6 +3,7 @@ extends CanvasLayer
 # Ronde disimpan di GameState, jadi aman kalau panel ditutup paksa Mbah Yan atau pemain ke loker.
 
 signal solved
+signal wrong_answer
 
 @export var backdrop: Texture2D                 # close-up papan tulis
 # URUTAN WAJIB di Inspector: 0 mati, 1 sendiri, 2 pulang, 3 malam, 4 dia, 5 akan, 6 basing, 7 itera, 8 makan
@@ -181,6 +182,7 @@ func _pilih(idx: int) -> void:
 			_tampil_ronde()
 	else:
 		mistakes += 1
+		wrong_answer.emit()
 		if mistakes > free_mistakes:
 			info.text = "Bukan itu... kepalamu berdenyut."
 			GameState.lose_sanity(wrong_sanity)

@@ -73,8 +73,8 @@ func start_threat() -> void:
 	# 2. Mbah Yan ada di kelas: mata turun pelan, QTE berulang sampai waktunya habis
 	if GameState.tutorial_201 == 1:
 		await Dialog.say([
-			[" ", "Dia di dalam kelas. Jangan bergerak."],
-			[" ", "Kalau dia mengintip, tekan Space atau klik saat jarum masuk zona putih!"],
+			["Ez", "Dia sudah masuk. Jangan bergerak."],
+			["Ez", "Kalau matanya muncul di celah, tekan Space atau klik saat jarum masuk zona putih."],
 		])
 		if not is_inside_tree():
 			return

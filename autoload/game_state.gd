@@ -32,6 +32,7 @@ var relief_punya: Array[bool] = [false, false, false, false, false, false, false
 var relief_pos: Array[Vector2] = []
 var relief_pas: Array[bool] = [false, false, false, false, false, false, false, false, false]
 var topi_terbuka := false
+var narrative_flags: Dictionary = {}
 var _calm := 0    # penghitung, supaya dialog dan puzzle bisa bersamaan
 var is_dead := false
 
@@ -98,6 +99,7 @@ func reset() -> void:
 	relief_pos.clear()
 	relief_pas.fill(false)
 	topi_terbuka = false
+	narrative_flags.clear()
 	_clear_state()
 
 # Coba lagi setelah game over: sanity penuh lagi, progres stage tetap.
