@@ -74,13 +74,27 @@ func _build() -> void:
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed \
 			and event.button_index == MOUSE_BUTTON_LEFT:
-		if _typing:
-			if _tween:
-				_tween.kill()
-			text_label.visible_ratio = 1.0
-			_typing = false
-		else:
-			_advance = true
+		_lanjutkan_dialog()
+
+func _input(event: InputEvent) -> void:
+	if not _active:
+		return
+
+	if event is InputEventKey \
+			and event.pressed \
+			and not event.echo \
+			and event.keycode == KEY_SPACE:
+		get_viewport().set_input_as_handled()
+		_lanjutkan_dialog()
+
+func _lanjutkan_dialog() -> void:
+	if _typing:
+		if _tween:
+			_tween.kill()
+		text_label.visible_ratio = 1.0
+		_typing = false
+	else:
+		_advance = true
 
 # Pemakaian: await Dialog.say([["Ez", "Akhirnya kamu bangun."], ["Karani", "Siapa kamu?"]])
 func say(lines: Array) -> void:

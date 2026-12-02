@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://5dc2oepqotfu"]
+
+[ext_resource type="Script" uid="uid://bd7ef8rqo7dii" path="res://Scene/Ui/credits.gd" id="1_7bynr"]
+
+[node name="Control" type="Control" unique_id=388544833]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7bynr")
+
+[node name="CreditsText" type="Label" parent="." unique_id=2001628680]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "EZ CAP
+
+
+TERIMA KASIH TELAH BERMAIN
+
+
+Directed by :
+SSK
+
+
+Karakter
+Karani
+Ez
+Mbah Yan
+
+
+Mata Kuliah :
+Teknologi Game
+
+"
+horizontal_alignment = 1
+autowrap_mode = 3

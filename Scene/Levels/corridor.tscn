@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bkm8bmm33lji7"]
 
-[ext_resource type="Script" uid="uid://d1qb3m0if4b8u" path="res://Scripts/level_base.gd" id="1_5bp0l"]
 [ext_resource type="Texture2D" uid="uid://bokb4kvivet60" path="res://Assets/Coridor.png" id="2_krmui"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_tkr4y"]
 [ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_iug7f"]
-[ext_resource type="Script" path="res://Scene/Levels/corridor.gd" id="5_corridor"]
+[ext_resource type="Script" uid="uid://bq4g4ptgmao1y" path="res://Scene/Levels/corridor.gd" id="5_corridor"]
 
 [node name="Corridor" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -124,6 +123,29 @@ door_sound = ExtResource("4_iug7f")
 [node name="Highlight" type="Polygon2D" parent="pintu205" unique_id=309535181]
 color = Color(1, 1, 1, 0.18431373)
 polygon = PackedVector2Array(-6, 1, 16, -10, 15, 178, -9, 165)
+
+[node name="doorend" type="Control" parent="." unique_id=983510017]
+layout_mode = 1
+anchor_left = 0.386
+anchor_top = 0.24300002
+anchor_right = 0.545
+anchor_bottom = 0.882
+offset_left = 150.88
+offset_top = 215.56
+offset_right = -23.400024
+offset_bottom = -351.56006
+offset_transform_enabled = true
+script = ExtResource("3_tkr4y")
+target_scene = "uid://6t56m3imcnjq"
+locked_text = "Kamu Tidak Bisa Keluar Dari Sini!"
+butuh_stage = 5
+door_sound = ExtResource("4_iug7f")
+
+[node name="Highlight" type="Polygon2D" parent="doorend" unique_id=304488660]
+position = Vector2(24, 3.03937)
+scale = Vector2(1, 1.007874)
+color = Color(1, 1, 1, 0.18431373)
+polygon = PackedVector2Array(-25, -2, 108, -5, 107, 122, -25, 122)
 
 [node name="MessageLabel" type="Label" parent="." unique_id=1067542002]
 layout_mode = 0
