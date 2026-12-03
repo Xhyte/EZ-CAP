@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bdke2itovklgh" path="res://Scripts/locker_inside.gd" id="1_u1j2d"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="2_c5qj3"]
 [ext_resource type="Texture2D" uid="uid://bm3smbpt1pgl" path="res://Assets/kelas pintu kanan.png" id="2_pxyhb"]
-[ext_resource type="Texture2D" uid="uid://0j0e2ktd6wwq" path="res://Assets/jumpscare mata2.png" id="3_8uj2f"]
+[ext_resource type="Texture2D" uid="uid://4w7yuteylxd2" path="res://Assets/jumpscare.png" id="3_8uj2f"]
 [ext_resource type="PackedScene" uid="uid://cdpji3n0g2s1" path="res://Scene/Objects/skill_check.tscn" id="3_c1mcc"]
 [ext_resource type="AudioStream" uid="uid://dbvxtu1l2cst3" path="res://Sound/Monster Footsteps 3.mp3" id="5_pxyhb"]
 
@@ -15,6 +15,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_u1j2d")
+eye_posisi = Array[Rect2]([Rect2(465, 342, 1021, 895.893), Rect2(915, -94, 1225.19, 1002.892), Rect2(580, 1157, 1225.19, 1002.893), Rect2(1451, 228, 1021, 895.893), Rect2(1485, -437, 2208.667, 2233.417)])
+eye_rotasi = Array[float]([0.0, -294.0, -66.5, 136.1, 96.8])
 
 [node name="Room" type="TextureRect" parent="." unique_id=1654650445]
 layout_mode = 1
@@ -27,17 +29,21 @@ mouse_filter = 2
 texture = ExtResource("2_pxyhb")
 expand_mode = 1
 
-[node name="Eye" type="TextureRect" parent="." unique_id=1246143704]
-layout_mode = 0
-offset_left = 1250.9999
-offset_top = -122.99997
-offset_right = 2217.2427
-offset_bottom = 678.9258
-rotation = 1.420698
-mouse_filter = 2
+[node name="Eye" type="TextureRect" parent="." unique_id=1359654415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1485.0
+offset_top = -437.0
+offset_right = 1773.6672
+offset_bottom = 716.4175
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.6894788
 texture = ExtResource("3_8uj2f")
 expand_mode = 1
-stretch_mode = 4
+stretch_mode = 5
 
 [node name="DoorLeft" type="ColorRect" parent="." unique_id=2031652407]
 layout_mode = 1

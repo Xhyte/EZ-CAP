@@ -5,7 +5,7 @@ extends "res://Scripts/level_base.gd"
 @onready var puzzle = $BalokPuzzle
 @onready var topi = $box_topi
 @onready var topi_puzzle = $TopiPuzzle
-
+@export var kepingan_box: Array[int] = [7, 8]   # kepingan yang jadi hadiah box batu
 func _ready() -> void:
 	super()
 	balok.visible = not GameState.punya_balok
@@ -13,7 +13,9 @@ func _ready() -> void:
 	box.clicked.connect(_on_box)
 	puzzle.solved.connect(_on_solved)
 	for p in 9:
-		var k = get_node("kepingan_%d" % p)
+		var k = get_node_or_null("kepingan_%d" % p)
+		if k == null:
+			continue
 		k.visible = not GameState.relief_punya[p]
 		k.clicked.connect(_ambil_kepingan.bind(p))
 	topi.clicked.connect(_on_topi)
@@ -55,6 +57,9 @@ func _on_box() -> void:
 
 func _on_solved() -> void:
 	GameState.box_terbuka = true
+	for p in kepingan_box:
+		GameState.relief_punya[p] = true
+		await ItemPopup.tampil([topi_puzzle.kepingan_gambar[p]], "Isi box batu: kepingan relief (%d/9)" % _jumlah_kepingan())
 	await Dialog.say([
 		["", "Box batu terbuka. Di dalamnya terdapat kepingan-kepingan relief."],
 		["Karani", "Jadi ini tempat semua kepingannya."],
@@ -65,13 +70,21 @@ func _ambil_kepingan(p: int) -> void:
 	if GameState.relief_punya[p]:
 		return
 	GameState.relief_punya[p] = true
-	get_node("kepingan_%d" % p).visible = false
-	show_message("Kepingan relief.")
-	if not GameState.narrative_flags.has("205_first_shard"):
-		await say_once("205_first_shard", [
-			["Karani", "Satu lagi kepingan relief."],
-			["Ez", "Simpan. Kita cari sisanya."],
-		])
+	var k = get_node_or_null("kepingan_%d" % p)
+	if k:
+		k.visible = false
+	await ItemPopup.tampil([topi_puzzle.kepingan_gambar[p]], "Kepingan relief (%d/9)" % _jumlah_kepingan())
+	await say_once("205_first_shard", [
+		["Karani", "Satu lagi kepingan relief."],
+		["Ez", "Simpan. Kita cari sisanya."],
+	])
+
+func _jumlah_kepingan() -> int:
+	var n := 0
+	for punya in GameState.relief_punya:
+		if punya:
+			n += 1
+	return n
 
 func _on_topi() -> void:
 	if GameState.topi_terbuka:
@@ -91,6 +104,7 @@ func _on_topi() -> void:
 func _on_topi_solved() -> void:
 	GameState.topi_terbuka = true
 	GameState.selesaikan_stage(5)
+	await ItemPopup.tampil(topi_puzzle.kepingan_gambar, "Relief yang utuh.", false)
 	await Dialog.say([
 		["", "Kepingan relief akhirnya tersusun menjadi gambar utuh: seorang lelaki tua berdiri menjaga tanah dan bangunan-bangunan di sekelilingnya."],
 		["Karani", "Dia kelihatan sedih. Bukan marah."],

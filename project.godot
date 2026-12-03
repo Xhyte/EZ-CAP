@@ -24,6 +24,8 @@ PauseMenu="*uid://bxw2h14tkn1hd"
 Dialog="*uid://bjg71cv2doiow"
 Hud="*uid://7f7fv7rjbv75"
 GameOver="*uid://bievteit1qdq5"
+Music="*uid://imbvv5bq0a3e"
+ItemPopup="*uid://5a7hoch3vg22"
 
 [display]
 

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bkm8bmm33lji7"]
 
 [ext_resource type="Texture2D" uid="uid://bokb4kvivet60" path="res://Assets/Coridor.png" id="2_krmui"]
+[ext_resource type="AudioStream" uid="uid://0htbwkl8c8ll" path="res://Sound/Fluorescent Light Humming.mp3" id="2_oqre1"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_tkr4y"]
-[ext_resource type="AudioStream" uid="uid://by041uuirdl2y" path="res://Sound/Door opening.mp3" id="4_iug7f"]
 [ext_resource type="Script" uid="uid://bq4g4ptgmao1y" path="res://Scene/Levels/corridor.gd" id="5_corridor"]
+[ext_resource type="AudioStream" uid="uid://bnfnugn6hn20s" path="res://Sound/door-opening.mp3" id="5_oqre1"]
 
 [node name="Corridor" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -13,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_corridor")
+musik = ExtResource("2_oqre1")
 
 [node name="Bg" type="TextureRect" parent="." unique_id=328140568]
 layout_mode = 1
@@ -38,7 +40,8 @@ offset_bottom = -20.560059
 offset_transform_enabled = true
 script = ExtResource("3_tkr4y")
 target_scene = "uid://1gg1773fcqqm"
-door_sound = ExtResource("4_iug7f")
+door_sound = ExtResource("5_oqre1")
+hold_time = 5.0
 
 [node name="Highlight" type="Polygon2D" parent="pintu201" unique_id=955398035]
 color = Color(1, 1, 1, 0.18431373)
@@ -58,7 +61,8 @@ offset_transform_enabled = true
 script = ExtResource("3_tkr4y")
 target_scene = "uid://du0l8fea827o4"
 butuh_stage = 1
-door_sound = ExtResource("4_iug7f")
+door_sound = ExtResource("5_oqre1")
+hold_time = 5.0
 
 [node name="Highlight" type="Polygon2D" parent="pintu202" unique_id=118892375]
 color = Color(1, 1, 1, 0.18431373)
@@ -78,7 +82,8 @@ offset_transform_enabled = true
 script = ExtResource("3_tkr4y")
 target_scene = "uid://de4nyfwkch4gw"
 butuh_stage = 2
-door_sound = ExtResource("4_iug7f")
+door_sound = ExtResource("5_oqre1")
+hold_time = 5.0
 
 [node name="Highlight" type="Polygon2D" parent="pintu203" unique_id=26874634]
 color = Color(1, 1, 1, 0.18431373)
@@ -98,7 +103,8 @@ offset_transform_enabled = true
 script = ExtResource("3_tkr4y")
 target_scene = "uid://detu6uhs602lp"
 butuh_stage = 3
-door_sound = ExtResource("4_iug7f")
+door_sound = ExtResource("5_oqre1")
+hold_time = 5.0
 
 [node name="Highlight" type="Polygon2D" parent="pintu204" unique_id=1546046967]
 color = Color(1, 1, 1, 0.18431373)
@@ -118,7 +124,8 @@ offset_transform_enabled = true
 script = ExtResource("3_tkr4y")
 target_scene = "uid://m33hfci23abv"
 butuh_stage = 4
-door_sound = ExtResource("4_iug7f")
+door_sound = ExtResource("5_oqre1")
+hold_time = 5.0
 
 [node name="Highlight" type="Polygon2D" parent="pintu205" unique_id=309535181]
 color = Color(1, 1, 1, 0.18431373)
@@ -139,7 +146,8 @@ script = ExtResource("3_tkr4y")
 target_scene = "uid://6t56m3imcnjq"
 locked_text = "Kamu Tidak Bisa Keluar Dari Sini!"
 butuh_stage = 5
-door_sound = ExtResource("4_iug7f")
+door_sound = ExtResource("5_oqre1")
+hold_time = 5.0
 
 [node name="Highlight" type="Polygon2D" parent="doorend" unique_id=304488660]
 position = Vector2(24, 3.03937)

@@ -7,15 +7,24 @@ extends "res://Scripts/level_base.gd"
 @export var presence_max := 18.0
 @export var qte_gap := 2.0                # jeda antar QTE
 @export var leave_time := 3.0             # lama suara langkah menjauh
-@export var eye_top := -1000             # posisi y mata saat mulai mengintip
-@export var eye_bottom := 1500.0          # posisi y mata saat Mbah Yan pergi
 @export var door_sound: AudioStream = preload("res://Sound/smashing-door.mp3")
 @export var door_delay := 1.0             # jeda setelah suara pintu sebelum langkah terdengar
+@export var eye_posisi: Array[Rect2] = []   # tiap titik: Position (x,y) + Size (lebar,tinggi). Kosong = pakai Eye di editor
+@export var eye_rotasi: Array[float] = []   # derajat, urutannya sama dengan eye_posisi (kurang dari itu = pakai rotasi Eye di editor)
+@export var intip_min := 1.0                  # lama dia menatap ke dalam (detik, acak min..max)
+@export var intip_max := 1.8
+@export var jeda_min := 1.5                   # lama dia menghilang sebelum muncul lagi
+@export var jeda_max := 3.5
 
 @onready var skill_check = $Skillcheck
 @onready var exit_slit = $ExitSlit
 @onready var eye: Control = $Eye
 @onready var footsteps = $Footsteps
+@onready var lapisan: ColorRect = $Gelap
+var eye_home := Vector2.ZERO             # tempat mata mengintip (posisi Eye di editor)
+var eye_size := Vector2.ZERO
+var eye_rot := 0.0
+var gelap_base := 0.3
 
 var door_player := AudioStreamPlayer.new()
 var threat_running := false
@@ -26,6 +35,10 @@ func _ready() -> void:
 	door_player.stream = door_sound
 	add_child(door_player)
 	eye.visible = false
+	eye_home = eye.position
+	eye_size = eye.size
+	eye_rot = eye.rotation_degrees
+	gelap_base = lapisan.color.a
 	if GameState.threat_active:
 		GameState.threat_active = false
 		start_threat()
@@ -79,10 +92,7 @@ func start_threat() -> void:
 		if not is_inside_tree():
 			return
 	presence_left = randf_range(presence_min, presence_max)
-	eye.position.y = eye_top
-	eye.visible = true
-	var scan := create_tween()
-	scan.tween_property(eye, "position:y", eye_bottom, presence_left)
+	_kedip_loop()
 	while presence_left > 0.0:
 		skill_check.start()
 		var ok: bool = await skill_check.finished
@@ -98,8 +108,8 @@ func start_threat() -> void:
 		await _wait(qte_gap)                  # jeda sebelum QTE berikutnya
 		if not is_inside_tree():
 			return
-	scan.kill()
 	eye.visible = false
+	lapisan.color.a = gelap_base
 
 	# 3. Langkah menjauh, baru boleh keluar
 	show_message("Langkah menjauh...")
@@ -120,3 +130,41 @@ func _wait(seconds: float) -> void:
 func _lock_exit(on: bool) -> void:
 	exit_slit.locked = on
 	exit_slit.locked_text = "Jangan bergerak..."
+
+
+func _kedip_loop() -> void:
+	eye.visible = false
+	var terakhir := -1
+	await _wait(randf_range(1.0, 2.5))              # jeda sebelum kemunculan pertama
+	while presence_left > 0.0 and is_inside_tree():
+		# pilih tempat muncul (tidak sama dengan yang sebelumnya)
+		if eye_posisi.size() > 0:
+			var i := randi() % eye_posisi.size()
+			if eye_posisi.size() > 1 and i == terakhir:
+				i = (i + 1) % eye_posisi.size()
+			terakhir = i
+			eye.position = eye_posisi[i].position
+			eye.size = eye_posisi[i].size
+			eye.rotation_degrees = eye_rotasi[i] if i < eye_rotasi.size() else eye_rot
+		else:
+			eye.position = eye_home
+			eye.size = eye_size
+			eye.rotation_degrees = eye_rot
+		# muncul mendadak, lampu berkedip sekali
+		eye.visible = true
+		lapisan.color.a = 0.8
+		await _wait(0.07)
+		if not is_inside_tree():
+			return
+		lapisan.color.a = gelap_base + 0.15
+		await _wait(randf_range(intip_min, intip_max))   # menatap ke dalam
+		if not is_inside_tree():
+			return
+		# hilang mendadak
+		eye.visible = false
+		lapisan.color.a = gelap_base
+		await _wait(randf_range(jeda_min, jeda_max))     # menghilang
+		if not is_inside_tree():
+			return
+	eye.visible = false
+	lapisan.color.a = gelap_base
