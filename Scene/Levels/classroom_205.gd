@@ -97,6 +97,14 @@ func _on_topi_solved() -> void:
 		["Ez", "Dulu dia yang menjaga tanah ini."],
 		["Karani", "Mbah Yan?"],
 		["Ez", "Orang yang menjaga terlalu lama bisa lupa mana yang dijaga, mana yang dikurung."],
-		["Karani", "Kita tetap harus pergi."],
-		["Ez", "Iya. Pintu ganda sudah menunggu."],
+		["Karani", "Jadi mahasiswa yang terjebak di sini..."],
+		["Ez", "Mereka ikut terseret saat tanah ini diganggu. Dia tidak tahu cara melepaskan mereka."],
+		["Karani", "Apa masih ada yang bisa kita lakukan?"],
+		["Ez", "Kita sudah melakukan yang kita bisa. Sekarang kamu harus keluar."],
+		["", "Dari balik pintu kelas, terdengar bunyi pintu ganda bergeser. Udara dingin menyusup masuk."],
+		["Karani", "Pintunya terbuka?"],
+		["Ez", "Iya. Jangan berhenti di koridor."],
+		["Karani", "Kamu ikut, kan?"],
+		["Ez", "Ayo. Kita lihat dulu."],
 	])
+	show_message("Pintu ganda di ujung koridor sudah terbuka.")

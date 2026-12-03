@@ -20,22 +20,35 @@ grow_horizontal = 2
 text = "EZ CAP
 
 
-TERIMA KASIH TELAH BERMAIN
+Sebuah game horor point-and-click
+oleh Kelompok SSK
 
 
-Directed by :
-SSK
+Seni & Desain Visual
+Naura
+Dinthani
+
+Pemrograman
+Naufal
+Qinthafa
 
 
-Karakter
-Karani
-Ez
-Mbah Yan
+Dibuat dengan Godot Engine 4
 
 
-Mata Kuliah :
+
+Terima kasih kepada
+Dosen dan asisten pengampu
+Teman-teman yang sudah mencoba dan memberi masukan
+Dan kamu, yang sudah berhasil keluar
+
+
 Teknologi Game
+Teknik Informatika
+Institut Teknologi Sumatera
+2026
 
-"
+
+Terima kasih sudah bermain."
 horizontal_alignment = 1
 autowrap_mode = 3
