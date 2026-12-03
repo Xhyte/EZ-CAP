@@ -67,20 +67,22 @@ func _build() -> void:
 		_build_number_tubes()
 
 	var bottom := HBoxContainer.new()
-	bottom.position = Vector2(0, 990)
-	bottom.size = Vector2(1920, 60)
+	bottom.position = Vector2(0, 900)
+	bottom.size = Vector2(1920, 80)
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_theme_constant_override("separation", 40)
 	root.add_child(bottom)
 
 	var replay := Button.new()
 	replay.text = "Dengar lagi"
+	replay.custom_minimum_size = Vector2(260, 80)
 	replay.add_theme_font_size_override("font_size", 36)
 	replay.pressed.connect(_play_melody)
 	bottom.add_child(replay)
 
 	var close_btn := Button.new()
 	close_btn.text = "Tutup"
+	close_btn.custom_minimum_size = Vector2(260, 80)
 	close_btn.add_theme_font_size_override("font_size", 36)
 	close_btn.pressed.connect(close)
 	bottom.add_child(close_btn)
