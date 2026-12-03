@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://buojrp2647kha" path="res://Assets/tengkorak.png" id="10_8q8tp"]
 [ext_resource type="Texture2D" uid="uid://duogdcitfjyph" path="res://Assets/Tabung kimia.webp" id="11_8q8tp"]
 [ext_resource type="Script" uid="uid://cc5bmyimmol2d" path="res://Scripts/simon_puzzle.gd" id="11_il274"]
+[ext_resource type="PackedScene" uid="uid://c7b2vqmu1tfbg" path="res://Scene/Ui/jumpscare_simon.tscn" id="13_il274"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5h11f"]
 shader = ExtResource("6_pluld")
@@ -177,3 +178,4 @@ stretch_mode = 5
 [node name="SimonPuzzle" type="CanvasLayer" parent="." unique_id=479379112]
 script = ExtResource("11_il274")
 backdrop = ExtResource("11_8q8tp")
+scare_scene = ExtResource("13_il274")

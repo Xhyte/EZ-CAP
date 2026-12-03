@@ -21,6 +21,7 @@ var punya_kunci := false
 var senter_diberi := false
 var simon_round := 0
 var simon_seq: Array[int] = []
+var simon_scare := false
 var ronde_204 := 0
 var kertas_dilihat := false
 var kaset_dipasang := false
@@ -101,6 +102,7 @@ func reset() -> void:
 	topi_terbuka = false
 	narrative_flags.clear()
 	_clear_state()
+	simon_scare = false
 
 # Coba lagi setelah game over: sanity penuh lagi, progres stage tetap.
 # (Mau ulang dari awal? ganti pemanggilnya di game_over.gd menjadi GameState.reset())

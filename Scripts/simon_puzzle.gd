@@ -19,6 +19,7 @@ signal wrong_answer
 	Rect2(170, 295, 375, 410),   # erlenmeyer
 	Rect2(550, 285, 280, 470),   # labu bulat
 ]
+@export var scare_scene: PackedScene
 
 const SHOW_SIZE := 880.0     # tinggi gambar di layar
 
@@ -179,6 +180,17 @@ func _on_part_input(event: InputEvent, i: int) -> void:
 func _on_part(i: int) -> void:
 	if playing:
 		return
+	if ronde == round_lengths.size() - 1 and input.is_empty() \
+			and not GameState.simon_scare:
+		GameState.simon_scare = true
+		playing = true                      # kunci klik selama jumpscare
+		if scare_scene:
+			await Jumpscare.play_scene(scare_scene)
+		else:
+			await Jumpscare.play()
+		if GameState.is_dead or not root.visible:
+			return
+		playing = false
 	_light(i)
 	input.append(i)
 	var k := input.size() - 1
