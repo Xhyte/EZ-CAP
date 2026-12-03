@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7b2vqmu1tfbg"]
 
 [ext_resource type="Texture2D" uid="uid://1bqqjekb7rol" path="res://Assets/Asha/Tak_berjudul277_20261129112600.png" id="1_sa55a"]
+[ext_resource type="AudioStream" uid="uid://bhnhkw8dj4mwt" path="res://Sound/Ahh scream.mp3" id="2_dxpgt"]
 
 [node name="JumpscareSimon" type="Control" unique_id=1005325772]
 layout_mode = 3
@@ -19,3 +20,6 @@ offset_bottom = 1283.0
 texture = ExtResource("1_sa55a")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=1329167551]
+stream = ExtResource("2_dxpgt")
