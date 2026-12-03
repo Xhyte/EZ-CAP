@@ -43,8 +43,9 @@ func _on_solved() -> void:
 	GameState.selesaikan_stage(3)
 	await $FlickerLight.flicker_now()
 	await Dialog.say([
-		["", "Semua tabung menyala bersamaan. Untuk pertama kalinya, suasana lab terasa tenang."],
+		["", "Ramuan sudah selesai. Untuk pertama kalinya, suasana lab terasa tenang."],
 		["Karani", "Selesai..."],
+		["Ez", "Gunakan ramuan ini untuk melelehkan kunci pintu berikutnya."],
 		["Ez", "Untuk sekarang. Tetap pegang sentermu. Dia lebih sering datang kalau gelap."],
 		["Karani", "Siapa yang kamu maksud?"],
 		["Ez", "Nanti."],
