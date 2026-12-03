@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bhnhkw8dj4mwt"
+path="res://.godot/imported/Ahh scream.mp3-d32b150a3ee4ab0121e54fe1b30c1e38.mp3str"
+
+[deps]
+
+source_file="res://Sound/Ahh scream.mp3"
+dest_files=["res://.godot/imported/Ahh scream.mp3-d32b150a3ee4ab0121e54fe1b30c1e38.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

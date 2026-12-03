@@ -16,6 +16,7 @@ func _ready() -> void:
 
 # Tanpa parameter = Mbah Yan. Gambar/suara lain: Jumpscare.play(1.0, gambar, suara)
 func play(duration := 1.0, tex: Texture2D = null, sound: AudioStream = null) -> void:
+	print("PLAY biasa dipanggil (Mbah Yan)")
 	if tex:
 		image.texture = tex
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -48,11 +49,16 @@ func _restore_default() -> void:
 
 # Jumpscare dari scene buatan sendiri (tata letak diatur di editor).
 func play_scene(scene: PackedScene, duration := 1.0) -> void:
+	print("PLAY_SCENE dipanggil: ", scene.resource_path)
 	var node := scene.instantiate() as Control
 	add_child(node)
 	node.pivot_offset = get_viewport().get_visible_rect().size / 2.0
 	node.scale = Vector2(1.05, 1.05)
-	var snd := node.get_node_or_null("Sound") as AudioStreamPlayer
+	var snd: AudioStreamPlayer = null
+	for c in node.find_children("*", "AudioStreamPlayer", true, false):
+		snd = c
+		break
+	print("snd: ", snd, " | stream: ", snd.stream if snd else null)
 	if snd and snd.stream:
 		snd.play()
 	elif scream.stream:
