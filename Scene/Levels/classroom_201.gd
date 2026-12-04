@@ -15,7 +15,10 @@ func _ready() -> void:
 		0:
 			_awal()
 		1:
-			_setelah_loker()
+			if GameState.narrative_flags.get("201_mbah_yan_selesai", false):
+				_setelah_loker()
+			else:
+				$ThreatDirector.trigger()
 		2:
 			_normal()
 

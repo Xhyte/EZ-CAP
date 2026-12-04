@@ -35,7 +35,8 @@ func _process(_delta: float) -> void:
 		return
 	var sudah := GameState.narrative_flags.has(_kunci())
 	var ada := GameState.stage_selesai >= butuh_stage and not sudah \
-			and Time.get_ticks_msec() / 1000.0 >= _kembali_pada
+			and Time.get_ticks_msec() / 1000.0 >= _kembali_pada \
+			and not GameState.is_calm()
 	tex.visible = ada
 	if not ada or GameState.is_calm():
 		return

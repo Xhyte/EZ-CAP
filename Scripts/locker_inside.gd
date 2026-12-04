@@ -120,6 +120,7 @@ func start_threat() -> void:
 		return
 	footsteps.stop()
 	show_message("Sudah aman.")
+	GameState.narrative_flags["201_mbah_yan_selesai"] = true
 	_lock_exit(false)
 	threat_running = false
 

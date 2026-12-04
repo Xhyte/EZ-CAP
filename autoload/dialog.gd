@@ -152,3 +152,6 @@ func _set_portrait(who: String) -> void:
 		_:
 			portrait.texture = null
 			portrait.visible = false
+
+func is_active() -> bool:
+	return _active

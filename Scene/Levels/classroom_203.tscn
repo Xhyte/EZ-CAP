@@ -125,6 +125,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="TesSelesai" type="Button" parent="." unique_id=2126684770]
+visible = false
 layout_mode = 0
 offset_left = 718.0
 offset_top = 196.0
