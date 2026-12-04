@@ -16,7 +16,11 @@ func _ready() -> void:
 		0:
 			_awal()
 		1:
-			_setelah_loker()
+			if GameState.narrative_flags.has("201_event_selesai"):
+				_setelah_loker()
+			else:
+				# Jangan tampilkan dialog keluar loker sebelum event pengenalan selesai.
+				$ThreatDirector.trigger()
 		2:
 			_normal()
 

@@ -8,7 +8,6 @@
 [ext_resource type="AudioStream" uid="uid://bnfnugn6hn20s" path="res://Sound/door-opening.mp3" id="4_yccch"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="5_ae1xd"]
 [ext_resource type="Texture2D" uid="uid://clt6p46whb0n5" path="res://Assets/radio.png" id="5_yccch"]
-[ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="6_v4k12"]
 [ext_resource type="Script" uid="uid://blmkppqw76bvb" path="res://Scripts/angklung_puzzle.gd" id="8_etdsa"]
 [ext_resource type="AudioStream" uid="uid://blvistr0dkqxj" path="res://Sound/nada_angklung/do.mp3" id="9_teis1"]
 [ext_resource type="AudioStream" uid="uid://d2qir888j8x5q" path="res://Sound/nada_angklung/re.mp3" id="10_jjpku"]
@@ -47,6 +46,7 @@ texture = ExtResource("2_yccch")
 expand_mode = 1
 
 [node name="RainiPojok" type="TextureRect" parent="." unique_id=1719137489]
+visible = false
 modulate = Color(1, 1, 1, 0.6313726)
 layout_mode = 1
 anchors_preset = 15
@@ -146,7 +146,6 @@ steps_time = 3.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1488095050]
 layer = 5
-visible = false
 script = ExtResource("5_ae1xd")
 min_wait = 3.0
 max_wait = 2.0
@@ -160,16 +159,6 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="TesSelesai" type="Button" parent="." unique_id=2093061781]
-visible = false
-layout_mode = 0
-offset_left = 718.0
-offset_top = 196.0
-offset_right = 1202.0
-offset_bottom = 448.0
-text = "Selesai tes"
-script = ExtResource("6_v4k12")
-
 [node name="AngklungPuzzle" type="CanvasLayer" parent="." unique_id=1424075427]
 script = ExtResource("8_etdsa")
 notes = Array[AudioStream]([ExtResource("9_teis1"), ExtResource("10_jjpku"), ExtResource("11_5xnig"), ExtResource("12_yccch"), ExtResource("13_xf2fl"), ExtResource("14_2xknf"), ExtResource("15_ruqun"), ExtResource("16_f3ca2")])
@@ -177,7 +166,6 @@ melody_sound = ExtResource("17_jjpku")
 backdrop = SubResource("CompressedTexture2D_yccch")
 
 [node name="CloseupRadio" type="CanvasLayer" parent="." unique_id=2115906738]
-visible = false
 script = ExtResource("20_xf2fl")
 
 [node name="ColorRect" type="ColorRect" parent="CloseupRadio" unique_id=1577435265]

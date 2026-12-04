@@ -122,6 +122,9 @@ func start_threat() -> void:
 	show_message("Sudah aman.")
 	_lock_exit(false)
 	threat_running = false
+	# Dialog pasca-loker di kelas 201 hanya boleh muncul setelah tutorial ancaman selesai.
+	if GameState.tutorial_201 == 1:
+		GameState.narrative_flags["201_event_selesai"] = true
 
 # Timer yang ikut berhenti saat game di-pause (create_timer biasa tidak).
 func _wait(seconds: float) -> void:

@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://bee8gvrw304cp" path="res://Scripts/threat_director.gd" id="4_k1vjd"]
 [ext_resource type="AudioStream" uid="uid://bnfnugn6hn20s" path="res://Sound/door-opening.mp3" id="4_nwiy0"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="5_2gblb"]
-[ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="6_k1vjd"]
 [ext_resource type="Texture2D" uid="uid://4d16ah6uaftj" path="res://Assets/boxbatusementara.png" id="8_w626u"]
 [ext_resource type="Texture2D" uid="uid://di8ajhd8siduv" path="res://Assets/relief balok/9.png" id="9_aods2"]
 [ext_resource type="Script" uid="uid://dcf73syttyvcg" path="res://Scripts/balok_puzzle.gd" id="10_38i4h"]
@@ -114,16 +113,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[node name="TesSelesai" type="Button" parent="." unique_id=1707381255]
-visible = false
-layout_mode = 0
-offset_left = 718.0
-offset_top = 196.0
-offset_right = 1202.0
-offset_bottom = 448.0
-text = "Selesai tes"
-script = ExtResource("6_k1vjd")
 
 [node name="box_batu" type="Control" parent="." unique_id=481395538]
 anchors_preset = 0

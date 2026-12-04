@@ -19,22 +19,23 @@ func _ready() -> void:
 
 func _intro_ruang() -> void:
 	await get_tree().create_timer(0.3).timeout
+	# Selesaikan panel intro dulu agar Raini tidak terlihat di balik dialog.
 	await Dialog.say([
 		["", "Di meja guru ada radio tua dengan slot kaset yang kosong. Di pojok, satu kursi tertarik keluar."],
-		["Karani", "Tadi... ada orang di situ?"],
 	])
 	await _munculkan_raini()
 	await Dialog.say([
+		["Karani", "Tadi... ada orang di situ?"],
 		["Ez", "Mungkin. Dia belum mau dilihat."],
 	])
 
-# Raini terlihat sekejap di pojok, lalu hilang.
+# Raini muncul sebentar setelah panel intro ditutup, lalu hilang sebelum dialog reaksi.
 func _munculkan_raini() -> void:
 	raini.visible = true
-	get_tree().call_group("flicker_light", "flicker_now")   # lampu ikut berkedip (hapus baris ini kalau tidak mau)
-	await get_tree().create_timer(0.6, false).timeout
+	get_tree().call_group("flicker_light", "flicker_now")
+	await get_tree().create_timer(1.0, false).timeout
 	raini.visible = false
-	await get_tree().create_timer(0.8, false).timeout       # jeda hening sebelum Ez menjawab
+
 func _on_radio() -> void:
 	if GameState.stage_selesai >= 2:
 		show_message("Radionya sudah diam.")

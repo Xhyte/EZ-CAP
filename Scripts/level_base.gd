@@ -15,12 +15,17 @@ func _ready() -> void:
 	# _ready anak dijalankan lebih dulu, jadi semua hotspot sudah terdaftar
 	for h in get_tree().get_nodes_in_group("hotspots"):
 		h.message_requested.connect(show_message)
-	# Setelah stage 3, semua tempat gelap: pasang senter kalau scene ini belum punya.
+
 	if GameState.stage_selesai >= 3:
+		if get_node_or_null("Flashlight") == null:
+			var fl = load("res://Scene/Objects/senter.tscn").instantiate()
+			fl.start_on = true
+			add_child(fl)
+
 		if musik_gelap:
 			Music.play(musik_gelap)
 		else:
-			Music.stop()          # setelah jeglek: hening kalau tidak ada musik gelap
+			Music.stop() # setelah jeglek: hening kalau tidak ada musik gelap
 	elif musik:
 		Music.play(musik)
 

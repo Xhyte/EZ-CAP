@@ -4,7 +4,6 @@
 [ext_resource type="AudioStream" uid="uid://0htbwkl8c8ll" path="res://Sound/Fluorescent Light Humming.mp3" id="2_6sewj"]
 [ext_resource type="Texture2D" uid="uid://bm3smbpt1pgl" path="res://Assets/kelas pintu kanan.png" id="2_l8by3"]
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_t4iru"]
-[ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="4_nv6cs"]
 [ext_resource type="AudioStream" uid="uid://bnfnugn6hn20s" path="res://Sound/door-opening.mp3" id="5_bopy3"]
 [ext_resource type="Script" uid="uid://bee8gvrw304cp" path="res://Scripts/threat_director.gd" id="5_t4iru"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="6_l8by3"]
@@ -80,16 +79,6 @@ offset_left = 742.0
 offset_top = 655.0
 offset_right = 1177.0
 offset_bottom = 901.0
-
-[node name="TesSelesai" type="Button" parent="." unique_id=866736606]
-visible = false
-layout_mode = 0
-offset_left = 721.0
-offset_top = 114.0
-offset_right = 1205.0
-offset_bottom = 366.0
-text = "Selesai tes"
-script = ExtResource("4_nv6cs")
 
 [node name="ThreatDirector" type="Node" parent="." unique_id=243618842]
 script = ExtResource("5_t4iru")

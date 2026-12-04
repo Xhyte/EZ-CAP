@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://bee8gvrw304cp" path="res://Scripts/threat_director.gd" id="4_glnte"]
 [ext_resource type="AudioStream" uid="uid://bnfnugn6hn20s" path="res://Sound/door-opening.mp3" id="4_r0itg"]
 [ext_resource type="Script" uid="uid://clqudkoak0ai5" path="res://Scripts/flicekr_light.gd" id="5_gg5m5"]
-[ext_resource type="Script" uid="uid://cje2s1kp28ith" path="res://Scene/Levels/tes_selesai.gd" id="6_glnte"]
 [ext_resource type="Texture2D" uid="uid://bskma545t5rt3" path="res://Assets/kertas.png" id="8_s3unv"]
 [ext_resource type="Script" uid="uid://baa8dpbaw05v5" path="res://Scripts/closeup.gd" id="9_aufiv"]
 [ext_resource type="Texture2D" uid="uid://dbsl57h4kgnd0" path="res://Assets/kertascloseup.png" id="10_8o6ik"]
@@ -97,7 +96,6 @@ max_wait = 30.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1442411591]
 layer = 5
-visible = false
 script = ExtResource("5_gg5m5")
 min_wait = 3.0
 max_wait = 2.0
@@ -110,16 +108,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[node name="TesSelesai" type="Button" parent="." unique_id=153591477]
-visible = false
-layout_mode = 0
-offset_left = 308.0
-offset_top = 781.0
-offset_right = 521.0
-offset_bottom = 945.0
-text = "Selesai tes"
-script = ExtResource("6_glnte")
 
 [node name="kertas" type="Control" parent="." unique_id=897728303]
 layout_mode = 1
