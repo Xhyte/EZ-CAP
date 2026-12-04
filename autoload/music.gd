@@ -4,6 +4,7 @@ extends Node
 var player := AudioStreamPlayer.new()
 var target_db := -30.0     # volume normal (makin minus makin pelan)
 var _tw: Tween
+var _berhenti := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -13,6 +14,7 @@ func play(stream: AudioStream, volume_db := -20.0) -> void:
 	if stream == null or player.stream == stream:
 		return
 	target_db = volume_db
+	_berhenti = false
 	player.stream = stream
 	player.volume_db = -40.0
 	player.play()
@@ -20,9 +22,12 @@ func play(stream: AudioStream, volume_db := -20.0) -> void:
 
 # Dipanggil SceneManager: pelankan saat layar hitam, keraskan lagi setelahnya.
 func duck(on: bool, time := 0.4) -> void:
+	if _berhenti:
+		return
 	_fade_to(-40.0 if on else target_db, time)
 
 func stop() -> void:
+	_berhenti = true
 	_fade_to(-40.0, 0.8)
 	_tw.tween_callback(func():
 		player.stop()

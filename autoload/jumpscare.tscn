@@ -8,14 +8,20 @@
 layer = 90
 script = ExtResource("1_eoie0")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1315665503]
+visible = false
+offset_right = 1948.0
+offset_bottom = 1099.0
+color = Color(0, 0, 0, 0.8509804)
+
 [node name="Image" type="TextureRect" parent="." unique_id=1386482130]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -465.0
-offset_top = -92.0
-offset_right = 599.0
-offset_bottom = 1880.0
+offset_left = -668.0
+offset_top = -324.0
+offset_right = 805.0
+offset_bottom = 2713.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0

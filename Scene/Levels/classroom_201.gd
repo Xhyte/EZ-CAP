@@ -11,6 +11,7 @@ func _ready() -> void:
 	kunci.visible = not GameState.punya_kunci
 	kunci.clicked.connect(_ambil_kunci)
 	closeup_kaset.get_node("Ambil").pressed.connect(_ambil_kaset)
+	$ThreatDirector.caught.connect(_tertangkap)
 	match GameState.tutorial_201:
 		0:
 			_awal()
@@ -88,3 +89,25 @@ func _normal() -> void:
 func _cek_stage1() -> void:
 	if GameState.punya_kunci and GameState.tutorial_201 == 2:
 		GameState.selesaikan_stage(1)
+
+# Pemain tidak sembunyi saat tutorial: ajari caranya, lalu ulangi ancamannya.
+func _tertangkap() -> void:
+	if GameState.tutorial_201 != 1 or GameState.is_dead:
+		return
+	await get_tree().create_timer(0.8).timeout
+	if not GameState.narrative_flags.has("201_tegur"):
+		GameState.narrative_flags["201_tegur"] = true
+		await Dialog.say([
+			["Ez", "Kamu masih berdiri di situ. Jangan.", "serius"],
+			["Karani", "Dia... hampir...", "takut"],
+			["Ez", "Dengar baik-baik. Kalau ada langkah kaki lalu ketukan, kamu cuma punya beberapa detik.", "serius"],
+			["Ez", "Pergi ke lemari di pojok kelas dan sembunyi sebelum dia sampai."],
+			["Karani", "Terus kalau dia masuk?", "cemas"],
+			["Ez", "Diam saja di dalam. Aku yang bilang kapan aman."],
+		])
+	else:
+		await Dialog.say([
+			["Ez", "Lemarinya. Cepat, sebelum dia sampai.", "serius"],
+		])
+	await get_tree().create_timer(2.0).timeout
+	$ThreatDirector.trigger()

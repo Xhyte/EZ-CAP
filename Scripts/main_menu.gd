@@ -11,6 +11,9 @@ var settings: SettingsPanel
 func _ready() -> void:
 	get_tree().paused = false
 	GameState.reset()
+	$Center/Buttons.add_theme_constant_override("separation", 18)
+	for b in [btn_start, btn_settings, btn_quit]:
+		b.custom_minimum_size = Vector2(0, 72)
 
 	settings = SettingsPanel.new()
 	settings.visible = false

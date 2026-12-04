@@ -8,6 +8,7 @@ signal closed
 var root: Control
 var holder: Control
 var label: Label
+var tombol: Button
 var _terbuka := false
 func _ready() -> void:
 	layer = 70
@@ -43,15 +44,15 @@ func _build() -> void:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(label)
 
-	var tutup := Button.new()
-	tutup.text = "Tutup"
-	tutup.add_theme_font_size_override("font_size", 36)
-	tutup.custom_minimum_size = Vector2(200, 70)
-	tutup.position = Vector2(860, 930)
-	tutup.pressed.connect(_tutup)
-	root.add_child(tutup)
+	tombol = Button.new()
+	tombol.text = "Tutup"
+	tombol.add_theme_font_size_override("font_size", 36)
+	tombol.custom_minimum_size = Vector2(200, 70)
+	tombol.position = Vector2(860, 930)
+	tombol.pressed.connect(_tutup)
+	root.add_child(tombol)
 
-func tampil(gambar: Array, teks := "", potong := true) -> void:
+func tampil(gambar: Array, teks := "", potong := true, teks_tombol := "Tutup") -> void:
 	if _terbuka:
 		return
 	_terbuka = true
@@ -69,6 +70,9 @@ func tampil(gambar: Array, teks := "", potong := true) -> void:
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		holder.add_child(tr)
 	label.text = teks
+	tombol.text = teks_tombol
+	tombol.reset_size()
+	tombol.position.x = (1920.0 - tombol.size.x) / 2.0
 	GameState.calm_begin()
 	root.modulate.a = 0.0
 	root.visible = true

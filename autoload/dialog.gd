@@ -6,14 +6,63 @@ var root: Control
 var name_label: Label
 var text_label: Label
 var portrait: TextureRect
-
-const KARANI_PORTRAIT: Texture2D = preload("res://Assets/KARANI.png")
-const EZ_PORTRAIT: Texture2D = preload("res://Assets/EZ.png")
+var kiri: TextureRect     # Karani (kiri)
+var kanan: TextureRect    # Ez dan lainnya (kanan)
+var _ekspresi := {}       # ekspresi terakhir tiap karakter dalam satu dialog
 var _tween: Tween
 var _active := false
 var _typing := false
 var _advance := false
 var _session := 0
+
+const KIRI := ["Karani", "Kara"]
+const ALIAS := {"Kara": "Karani", "Mbak Asha": "Asha"}
+
+# nama ekspresi -> nama file (tanpa .png). "normal" wajib ada tiap karakter.
+const FOLDER := {
+	"Ez": "res://Assets/Ez/",
+	"Karani": "res://Assets/Kara/",
+	"Raini": "res://Assets/Raini/",
+	"Asha": "res://Assets/Asha/",
+}
+const EKSPRESI := {
+	"Ez": {
+		"normal": "Tak berjudul276_20261124231546",
+		"lirik": "Tak berjudul276_20261124231614",
+		"senang": "Tak berjudul276_20261124231941",
+		"senyum": "Tak berjudul276_20261124232012",
+		"tenang": "Tak berjudul276_20261124232633",
+		"tawa": "Tak berjudul276_20261124232719",
+		"udeng": "Tak berjudul276_20261201215631",
+		"udeng_senang": "Tak berjudul276_20261201215649",
+		"udeng_tawa": "Tak berjudul276_20261201215721",
+		"bicara": "Tak_berjudul276_20261125162651",
+		"tegang": "Tak_berjudul276_20261125162709",
+		"serius": "Tak_berjudul276_20261125163220",
+		"waspada": "Tak_berjudul276_20261125163239",
+	},
+	"Karani": {
+		"normal": "Kara2_20261126143404",
+		"senyum": "Kara2_20261126143420",
+		"senang": "Kara2_20261126143439",
+		"datar": "Kara2_20261126143445",
+		"tenang": "Kara2_20261126143520",
+		"tawa": "Kara2_20261126143537",
+		"pucat_tenang": "Kara2_20261126143751",
+		"pucat_tawa": "Kara2_20261126143827",
+		"pucat_senyum": "Kara2_20261126143915",
+		"sedih": "Kara2_20261126143925",
+		"cemas": "Kara2_20261126143933",
+		"kaget": "Kara2_20261126143945",
+		"takut": "Kara2_20261126143955",
+	},
+	"Raini": {
+		"normal": "Tak_berjudul278_20261129115528",
+	},
+	"Asha": {
+		"normal": "Tak_berjudul277_20261126110531",
+	},
+}
 
 func _ready() -> void:
 	layer = 80
@@ -27,8 +76,11 @@ func _build() -> void:
 	root.gui_input.connect(_on_gui_input)
 	add_child(root)
 
+	kiri = _buat_sprite(Vector2(-40, 140))
+	kanan = _buat_sprite(Vector2(1060, 140))
+
 	var panel := PanelContainer.new()
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE      # <- baru
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	panel.offset_left = 80
 	panel.offset_right = -80
@@ -36,8 +88,15 @@ func _build() -> void:
 	panel.offset_bottom = -40
 	root.add_child(panel)
 
+	var gaya := StyleBoxFlat.new()
+	gaya.bg_color = Color(0.05, 0.03, 0.03, 0.9)
+	gaya.border_color = Color(0.45, 0.08, 0.08)
+	gaya.set_border_width_all(3)
+	gaya.set_corner_radius_all(6)
+	panel.add_theme_stylebox_override("panel", gaya)
+
 	var margin := MarginContainer.new()
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE     # <- baru
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for side in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 24)
 	panel.add_child(margin)
@@ -47,16 +106,12 @@ func _build() -> void:
 	row.add_theme_constant_override("separation", 20)
 	margin.add_child(row)
 
-	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(170, 180)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait = TextureRect.new()      # potret kecil lama, tidak dipakai lagi
 	portrait.visible = false
 	row.add_child(portrait)
 
 	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE        # <- baru
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(box)
 
@@ -96,21 +151,26 @@ func _lanjutkan_dialog() -> void:
 	else:
 		_advance = true
 
-# Pemakaian: await Dialog.say([["Ez", "Akhirnya kamu bangun."], ["Karani", "Siapa kamu?"]])
+# Pemakaian: await Dialog.say([["Ez", "Akhirnya kamu bangun.", "senang"], ["Karani", "Siapa kamu?"]])
+# Elemen ketiga (ekspresi) boleh dikosongkan: ekspresi terakhir dipakai terus.
 func say(lines: Array) -> void:
 	if _active:
 		return
 	_session += 1
 	var session := _session
 	_active = true
+	_ekspresi.clear()
 	GameState.calm_begin()
 	root.visible = true
+	kiri.visible = false
+	kanan.visible = false
 	for line in lines:
 		if session != _session:
 			return
 		var who: String = line[0]
 		var text: String = line[1]
-		_set_portrait(who)
+		var ekspresi: String = line[2] if line.size() > 2 else ""
+		_set_portrait(who, ekspresi)
 		name_label.text = who
 		text_label.text = text
 		text_label.visible_ratio = 0.0
@@ -141,14 +201,30 @@ func cancel() -> void:
 	GameState.calm_end()
 	finished.emit()
 
-func _set_portrait(who: String) -> void:
-	match who:
-		"Kara", "Karani":
-			portrait.texture = KARANI_PORTRAIT
-			portrait.visible = true
-		"Ez":
-			portrait.texture = EZ_PORTRAIT
-			portrait.visible = true
-		_:
-			portrait.texture = null
-			portrait.visible = false
+func _set_portrait(who: String, ekspresi := "") -> void:
+	var tokoh: String = ALIAS.get(who, who)
+	var sisi: TextureRect = null
+	if EKSPRESI.has(tokoh):
+		if ekspresi != "":
+			_ekspresi[tokoh] = ekspresi
+		var kunci: String = _ekspresi.get(tokoh, "normal")
+		if not EKSPRESI[tokoh].has(kunci):
+			push_warning("Ekspresi '%s' untuk %s tidak ada." % [kunci, tokoh])
+			kunci = "normal"
+		sisi = kiri if who in KIRI else kanan
+		sisi.texture = load(FOLDER[tokoh] + EKSPRESI[tokoh][kunci] + ".png")
+		sisi.visible = true
+	for s in [kiri, kanan]:
+		var warna := Color.WHITE if s == sisi else Color(0.4, 0.4, 0.45)
+		create_tween().tween_property(s, "modulate", warna, 0.15)
+
+func _buat_sprite(pos: Vector2) -> TextureRect:
+	var s := TextureRect.new()
+	s.position = pos
+	s.size = Vector2(900, 940)
+	s.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	s.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	s.visible = false
+	root.add_child(s)
+	return s

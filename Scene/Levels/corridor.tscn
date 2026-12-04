@@ -5,6 +5,11 @@
 [ext_resource type="Script" uid="uid://daddx4trnjx5u" path="res://Scripts/hotspot.gd" id="3_tkr4y"]
 [ext_resource type="Script" uid="uid://bq4g4ptgmao1y" path="res://Scene/Levels/corridor.gd" id="5_corridor"]
 [ext_resource type="AudioStream" uid="uid://bnfnugn6hn20s" path="res://Sound/door-opening.mp3" id="5_oqre1"]
+[ext_resource type="Script" uid="uid://bji35tyfic1xu" path="res://Scripts/suara_acak.gd" id="6_kb655"]
+[ext_resource type="AudioStream" uid="uid://doxpyy6ooruqq" path="res://Sound/evil-laughing-man.mp3" id="7_5knk2"]
+[ext_resource type="AudioStream" uid="uid://bxqrncefd06nh" path="res://Sound/gamelan.mp3" id="8_r8t6e"]
+[ext_resource type="Script" uid="uid://dgbnouslw12fv" path="res://Scripts/penampakan.gd" id="9_d2crb"]
+[ext_resource type="Texture2D" uid="uid://d3xki2gnhaw04" path="res://Assets/mbah_solo.png" id="10_vcuc3"]
 
 [node name="Corridor" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -161,3 +166,19 @@ offset_left = 610.0
 offset_top = 75.0
 offset_right = 650.0
 offset_bottom = 240.0
+
+[node name="SuaraAcak" type="Node" parent="." unique_id=1032686407]
+script = ExtResource("6_kb655")
+suara = Array[AudioStream]([ExtResource("7_5knk2"), ExtResource("8_r8t6e")])
+stage_tiap = Array[int]([4, 3])
+
+[node name="Penampakan1" type="Control" parent="." unique_id=572484930]
+anchors_preset = 0
+offset_left = 1075.0
+offset_top = 236.0
+offset_right = 1651.0
+offset_bottom = 1094.0
+script = ExtResource("9_d2crb")
+gambar = Array[Texture2D]([ExtResource("10_vcuc3")])
+tunda = 0.4
+muncul_lagi = 10.0

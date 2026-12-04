@@ -1,4 +1,5 @@
 extends Node
+signal caught      # dikirim setelah pemain tertangkap (tidak sembunyi)
 # Langkah mendekat -> ketukan -> pemain harus sembunyi dalam react_time.
 
 @export var min_wait := 40.0
@@ -85,6 +86,7 @@ func _caught() -> void:
 		l.dark.visible = true
 		l.restore()
 	GameState.lose_sanity(25)
+	caught.emit()
 	_schedule()
 	
 # Kalau dialog/puzzle dibuka di tengah ancaman, ancamannya dibatalkan.

@@ -28,7 +28,6 @@
 [ext_resource type="Texture2D" uid="uid://ds6phrhgsw66y" path="res://Assets/relief_topi/08.png" id="26_ihisq"]
 [ext_resource type="Texture2D" uid="uid://b72abu07xl6mb" path="res://Assets/relief_topi/09.png" id="27_rhu10"]
 [ext_resource type="Script" uid="uid://dsqnahkc3xaqm" path="res://Scripts/topi_puzzle.gd" id="28_cy5m4"]
-[ext_resource type="Texture2D" uid="uid://c28gtjglaau8h" path="res://Assets/topi.png" id="29_nwiy0"]
 
 [node name="classroom205" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -91,10 +90,10 @@ polygon = PackedVector2Array(-6, 2, 226, -25, 218, 490, 149, 490, -1, 429)
 
 [node name="MessageLabel" type="Label" parent="." unique_id=1159124884]
 layout_mode = 0
-offset_left = 610.0
-offset_top = 75.0
-offset_right = 650.0
-offset_bottom = 240.0
+offset_left = 767.0
+offset_top = 773.0
+offset_right = 1117.0
+offset_bottom = 938.0
 
 [node name="ThreatDirector" type="Node" parent="." unique_id=572305167]
 script = ExtResource("4_k1vjd")
@@ -103,7 +102,6 @@ max_wait = 50.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1784295657]
 layer = 5
-visible = false
 script = ExtResource("5_2gblb")
 min_wait = 3.0
 max_wait = 2.0
@@ -199,10 +197,10 @@ stretch_mode = 5
 
 [node name="kepingan_0" type="Control" parent="." unique_id=273584863]
 anchors_preset = 0
-offset_left = 17.0
-offset_top = 322.0
-offset_right = 52.0
-offset_bottom = 368.0
+offset_left = 662.0
+offset_top = 709.0
+offset_right = 697.0
+offset_bottom = 755.0
 script = ExtResource("3_7msx0")
 
 [node name="Gambar" type="TextureRect" parent="kepingan_0" unique_id=1817596426]
@@ -222,10 +220,10 @@ stretch_mode = 5
 
 [node name="kepingan_1" type="Control" parent="." unique_id=1685093539]
 anchors_preset = 0
-offset_left = 303.0
-offset_top = 536.0
-offset_right = 338.0
-offset_bottom = 582.0
+offset_left = 256.0
+offset_top = 699.0
+offset_right = 291.0
+offset_bottom = 745.0
 script = ExtResource("3_7msx0")
 
 [node name="Gambar" type="TextureRect" parent="kepingan_1" unique_id=2046997872]
@@ -245,10 +243,10 @@ stretch_mode = 5
 
 [node name="kepingan_2" type="Control" parent="." unique_id=2054502106]
 anchors_preset = 0
-offset_left = 27.0
-offset_top = 422.0
-offset_right = 62.0
-offset_bottom = 468.0
+offset_left = 459.0
+offset_top = 1002.0
+offset_right = 494.0
+offset_bottom = 1048.0
 script = ExtResource("3_7msx0")
 
 [node name="Gambar" type="TextureRect" parent="kepingan_2" unique_id=921806092]
@@ -268,10 +266,10 @@ stretch_mode = 5
 
 [node name="kepingan_3" type="Control" parent="." unique_id=1958974075]
 anchors_preset = 0
-offset_left = 346.0
-offset_top = 227.0
-offset_right = 381.0
-offset_bottom = 273.0
+offset_left = 1154.0
+offset_top = 194.0
+offset_right = 1189.0
+offset_bottom = 240.0
 script = ExtResource("3_7msx0")
 
 [node name="Gambar" type="TextureRect" parent="kepingan_3" unique_id=1584396007]
@@ -291,10 +289,10 @@ stretch_mode = 5
 
 [node name="kepingan_4" type="Control" parent="." unique_id=1342948560]
 anchors_preset = 0
-offset_left = 421.0
-offset_top = 368.0
-offset_right = 456.0
-offset_bottom = 414.0
+offset_left = 1607.0
+offset_top = 923.0
+offset_right = 1642.0
+offset_bottom = 969.0
 script = ExtResource("3_7msx0")
 
 [node name="Gambar" type="TextureRect" parent="kepingan_4" unique_id=1743418843]
@@ -302,9 +300,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -17.0
-offset_right = 30.0
+offset_left = -101.0
+offset_top = -22.0
+offset_right = 29.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("23_aods2")
@@ -313,10 +312,10 @@ stretch_mode = 5
 
 [node name="kepingan_5" type="Control" parent="." unique_id=1998961057]
 anchors_preset = 0
-offset_left = 429.0
-offset_top = 279.0
-offset_right = 464.0
-offset_bottom = 325.0
+offset_left = 1482.0
+offset_top = 770.0
+offset_right = 1517.0
+offset_bottom = 816.0
 script = ExtResource("3_7msx0")
 
 [node name="Gambar" type="TextureRect" parent="kepingan_5" unique_id=916755626]
@@ -336,10 +335,10 @@ stretch_mode = 5
 
 [node name="kepingan_6" type="Control" parent="." unique_id=1121282991]
 anchors_preset = 0
-offset_left = 290.0
-offset_top = 274.0
-offset_right = 325.0
-offset_bottom = 320.0
+offset_left = 804.0
+offset_top = 580.0
+offset_right = 839.0
+offset_bottom = 626.0
 script = ExtResource("3_7msx0")
 
 [node name="Gambar" type="TextureRect" parent="kepingan_6" unique_id=703057246]
@@ -359,5 +358,4 @@ stretch_mode = 5
 
 [node name="TopiPuzzle" type="CanvasLayer" parent="." unique_id=1190253287]
 script = ExtResource("28_cy5m4")
-backdrop = ExtResource("29_nwiy0")
 kepingan_gambar = Array[Texture2D]([ExtResource("19_we4xe"), ExtResource("20_w6esg"), ExtResource("21_cy5m4"), ExtResource("22_nwiy0"), ExtResource("23_aods2"), ExtResource("24_e64fn"), ExtResource("25_0hs2l"), ExtResource("26_ihisq"), ExtResource("27_rhu10")])

@@ -103,7 +103,6 @@ func _on_topi() -> void:
 
 func _on_topi_solved() -> void:
 	GameState.topi_terbuka = true
-	GameState.selesaikan_stage(5)
 	await ItemPopup.tampil(topi_puzzle.kepingan_gambar, "Relief yang utuh.", false)
 	await Dialog.say([
 		["", "Kepingan relief akhirnya tersusun menjadi gambar utuh: seorang lelaki tua berdiri menjaga tanah dan bangunan-bangunan di sekelilingnya."],
@@ -111,14 +110,12 @@ func _on_topi_solved() -> void:
 		["Ez", "Dulu dia yang menjaga tanah ini."],
 		["Karani", "Mbah Yan?"],
 		["Ez", "Orang yang menjaga terlalu lama bisa lupa mana yang dijaga, mana yang dikurung."],
-		["Karani", "Jadi mahasiswa yang terjebak di sini..."],
-		["Ez", "Mereka ikut terseret saat tanah ini diganggu. Dia tidak tahu cara melepaskan mereka."],
-		["Karani", "Apa masih ada yang bisa kita lakukan?"],
-		["Ez", "Kita sudah melakukan yang kita bisa. Sekarang kamu harus keluar."],
-		["", "Dari balik pintu kelas, terdengar bunyi pintu ganda bergeser. Udara dingin menyusup masuk."],
-		["Karani", "Pintunya terbuka?"],
-		["Ez", "Iya. Jangan berhenti di koridor."],
-		["Karani", "Kamu ikut, kan?"],
-		["Ez", "Ayo. Kita lihat dulu."],
+		["", "Dari celah di balik relief, sebuah ikat kepala tua terjatuh."],
 	])
-	show_message("Pintu ganda di ujung koridor sudah terbuka.")
+	await ItemPopup.tampil([load("res://Assets/topi.png")], "Ikat kepala tua. Tersimpan di balik relief.", true, "Ambil")
+	GameState.punya_topi = true
+	await Dialog.say([
+		["Karani", "Ini punya siapa?"],
+		["Ez", "Nanti kujelaskan. Kita keluar dulu."],
+	])
+	show_message("Ikat kepala didapat. Keluar dari kelas.")

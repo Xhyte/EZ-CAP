@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvmwi1j6xqbwd"]
 
 [ext_resource type="Script" uid="uid://0366gmarpcm4" path="res://Scripts/main_menu.gd" id="1_eseib"]
+[ext_resource type="Texture2D" uid="uid://csogv2j0h46te" path="res://Assets/Icon.png" id="2_fvfi7"]
 
 [sub_resource type="FontFile" id="FontFile_fvfi7"]
 cache/0/variation_coordinates = {}
@@ -52,6 +53,13 @@ grow_vertical = 2
 [node name="Buttons" type="VBoxContainer" parent="Center" unique_id=864110431]
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Center/Buttons" unique_id=1539598522]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+texture = ExtResource("2_fvfi7")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Title" type="Label" parent="Center/Buttons" unique_id=205343780]
 layout_mode = 2

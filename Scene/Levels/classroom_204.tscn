@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://c83denq806rp0" path="res://Assets/randomaksara1.png" id="19_n8biv"]
 [ext_resource type="Texture2D" uid="uid://b8a6wsldqlr5k" path="res://Assets/randomaksara2.png" id="20_6prjh"]
 [ext_resource type="Texture2D" uid="uid://bf3jca831ctbb" path="res://Assets/randomaksara3.png" id="21_2i284"]
+[ext_resource type="Script" uid="uid://dgbnouslw12fv" path="res://Scripts/penampakan.gd" id="22_1lws2"]
+[ext_resource type="Texture2D" uid="uid://dpeecpt2wo7r1" path="res://Assets/Raini/Tak_berjudul278_20261128155411.png" id="23_7f2yg"]
 
 [node name="classroom204" type="Control" unique_id=1954237158]
 layout_mode = 3
@@ -83,10 +85,10 @@ polygon = PackedVector2Array(-6, 2, 226, -25, 218, 490, 149, 490, -1, 429)
 
 [node name="MessageLabel" type="Label" parent="." unique_id=779739252]
 layout_mode = 0
-offset_left = 610.0
-offset_top = 75.0
-offset_right = 650.0
-offset_bottom = 240.0
+offset_left = 738.0
+offset_top = 777.0
+offset_right = 1106.0
+offset_bottom = 942.0
 
 [node name="ThreatDirector" type="Node" parent="." unique_id=1538585880]
 script = ExtResource("4_glnte")
@@ -95,6 +97,7 @@ max_wait = 30.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1442411591]
 layer = 5
+visible = false
 script = ExtResource("5_gg5m5")
 min_wait = 3.0
 max_wait = 2.0
@@ -189,3 +192,13 @@ script = ExtResource("3_epu0c")
 script = ExtResource("11_r0itg")
 backdrop = ExtResource("12_s4ove")
 kata_gambar = Array[Texture2D]([ExtResource("13_1lws2"), ExtResource("14_7f2yg"), ExtResource("15_ansb2"), ExtResource("16_swxr7"), ExtResource("17_cw055"), ExtResource("18_pngio"), ExtResource("19_n8biv"), ExtResource("20_6prjh"), ExtResource("21_2i284")])
+
+[node name="Penampakan1" type="Control" parent="." unique_id=1557073200]
+anchors_preset = 0
+offset_left = 1027.0
+offset_top = 465.0
+offset_right = 1448.0
+offset_bottom = 1085.0
+script = ExtResource("22_1lws2")
+gambar = Array[Texture2D]([ExtResource("23_7f2yg")])
+muncul_lagi = 8.0

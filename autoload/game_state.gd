@@ -33,6 +33,8 @@ var relief_punya: Array[bool] = [false, false, false, false, false, false, false
 var relief_pos: Array[Vector2] = []
 var relief_pas: Array[bool] = [false, false, false, false, false, false, false, false, false]
 var topi_terbuka := false
+var punya_topi := false
+var topi_diberikan := false
 var narrative_flags: Dictionary = {}
 var _calm := 0    # penghitung, supaya dialog dan puzzle bisa bersamaan
 var is_dead := false
@@ -100,6 +102,8 @@ func reset() -> void:
 	relief_pos.clear()
 	relief_pas.fill(false)
 	topi_terbuka = false
+	punya_topi = false
+	topi_diberikan = false
 	narrative_flags.clear()
 	_clear_state()
 	simon_scare = false

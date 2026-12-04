@@ -52,10 +52,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1372.0
-offset_top = 388.0
-offset_right = 249.0
-offset_bottom = 19.0
+offset_left = 1702.0
+offset_top = 547.0
+offset_right = 6.0
+offset_bottom = -229.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -133,10 +133,10 @@ stretch_mode = 5
 
 [node name="MessageLabel" type="Label" parent="." unique_id=1067542002]
 layout_mode = 0
-offset_left = 610.0
-offset_top = 75.0
-offset_right = 650.0
-offset_bottom = 240.0
+offset_left = 836.0
+offset_top = 749.0
+offset_right = 1130.0
+offset_bottom = 914.0
 
 [node name="ThreatDirector" type="Node" parent="." unique_id=1480288714]
 script = ExtResource("4_5vwhi")
@@ -146,6 +146,7 @@ steps_time = 3.0
 
 [node name="FlickerLight" type="CanvasLayer" parent="." unique_id=1488095050]
 layer = 5
+visible = false
 script = ExtResource("5_ae1xd")
 min_wait = 3.0
 max_wait = 2.0

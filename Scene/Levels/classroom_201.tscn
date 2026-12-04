@@ -76,10 +76,10 @@ polygon = PackedVector2Array(-20, -20, 212, 6, 210, 341, 181, 357, 180, 384, 183
 
 [node name="MessageLabel" type="Label" parent="." unique_id=1067542002]
 layout_mode = 0
-offset_left = 767.0
-offset_top = 397.0
-offset_right = 1152.0
-offset_bottom = 562.0
+offset_left = 742.0
+offset_top = 655.0
+offset_right = 1177.0
+offset_bottom = 901.0
 
 [node name="TesSelesai" type="Button" parent="." unique_id=866736606]
 visible = false
@@ -134,10 +134,10 @@ stretch_mode = 5
 
 [node name="kunci" type="Control" parent="." unique_id=1702161805]
 anchors_preset = 0
-offset_left = 4.0
-offset_top = 778.0
-offset_right = 71.0
-offset_bottom = 832.0
+offset_left = 198.0
+offset_top = 947.0
+offset_right = 265.0
+offset_bottom = 1001.0
 script = ExtResource("3_t4iru")
 
 [node name="gambarkunci" type="TextureRect" parent="kunci" unique_id=784871273]
