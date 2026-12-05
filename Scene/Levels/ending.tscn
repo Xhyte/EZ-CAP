@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6t56m3imcnjq"]
 
 [ext_resource type="Script" uid="uid://clsa5hl3m8wsw" path="res://Scene/Levels/ending.gd" id="1_883yr"]
+[ext_resource type="Texture2D" uid="uid://md7nq8ikfsns" path="res://Assets/scene_ending.png" id="2_scene_ending"]
 
 [node name="ending" type="Control" unique_id=345941230]
 layout_mode = 3
@@ -20,6 +21,19 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="EndingImage" type="TextureRect" parent="." unique_id=1974203110]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_scene_ending")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Label" type="Label" parent="." unique_id=2093155874]
 layout_mode = 1

@@ -2,6 +2,7 @@ extends Control
 
 func _ready() -> void:
 	var title: Label = $Label
+	var ending_image: TextureRect = $EndingImage
 	title.hide()
 	await Dialog.say([
 		["", "Koridor itu berubah di sekeliling Kara. Lampu-lampu menyala satu per satu. Tulisan merah memudar, dan bekas telapak tangan di langit-langit menghilang."],
@@ -13,11 +14,20 @@ func _ready() -> void:
 		["Ez", "Nggak ada waktu. Biar aku yang menahan dia.", "serius"],
 		["Karani", "Ez!", "takut"],
 		["Ez", "Maaf, Kara.", "sedih"],
-		["", "Cahaya putih memenuhi ambang pintu. Kara terlempar melewatinya."],
+		["", "Cahaya putih memenuhi ambang pintu."],
 		["Ez", "Jangan lupain aku.", "sedih"],
-		["Karani", "EZ!", "takut"],
+		["Ez", "Cepat pergi sekarang!", "marah"],
+	])
+
+	ending_image.show()
+	await Dialog.say([
+		["", "Kara berlari menuju pintu dengan perasaan sedih dan terpukul"],
 		["", "Pintu ganda menutup. Di baliknya, sosok Mbah Yan dan Ez perlahan berubah menjadi butiran debu putih.", "hilang"],
 		["", "Wajah-wajah mahasiswa yang terperangkap di dinding akhirnya tenang. Satu per satu, mereka ikut menjadi cahaya dan menghilang."],
+	])
+	ending_image.hide()
+
+	await Dialog.say([
 		["", "Saat membuka mata, Kara kembali duduk di Kelas 201. Suara kampus ramai seperti biasa."],
 		["Teman", "Kar! Bangun, dosennya udah mau datang."],
 		["Karani", "...Sekarang jam berapa?", "bingung"],
