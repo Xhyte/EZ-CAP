@@ -1,6 +1,4 @@
 extends Node
-# Musik/ambience global. Lagu tetap jalan saat pindah scene kalau lagunya sama.
-
 var player := AudioStreamPlayer.new()
 var sekali := AudioStreamPlayer.new()   # lagu sekali putar, tidak ikut duck/stop
 var target_db := -30.0     # volume normal (makin minus makin pelan)
@@ -22,7 +20,6 @@ func play(stream: AudioStream, volume_db := -20.0) -> void:
 	player.play()
 	_fade_to(target_db, 1.0)
 
-# Dipanggil SceneManager: pelankan saat layar hitam, keraskan lagi setelahnya.
 func duck(on: bool, time := 0.4) -> void:
 	if _berhenti:
 		return

@@ -35,7 +35,6 @@ func _loop() -> void:
 		_player.pitch_scale = randf_range(0.8, 1.05)
 		_player.play()
 
-# Suara yang stage-nya sudah tercapai.
 func _boleh() -> Array[AudioStream]:
 	var daftar: Array[AudioStream] = []
 	for i in suara.size():

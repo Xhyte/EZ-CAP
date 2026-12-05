@@ -1,7 +1,6 @@
 extends CanvasLayer
 # Puzzle 203: Simon Says di skeleton dummy.
 # Ronde dan urutan disimpan di GameState, jadi tetap ada kalau panel ditutup paksa
-# (Mbah Yan datang) atau pemain pindah ke loker.
 
 signal solved
 signal wrong_answer
@@ -92,7 +91,7 @@ func _build_image_parts() -> void:
 	for i in part_rects.size():
 		var r := part_rects[i]
 		var t := ColorRect.new()
-		t.color = Color(1, 0.85, 0.4, 0.0)      # alpha 0 = tak terlihat ...
+		t.color = Color(1, 0.85, 0.4, 0.0)      
 		t.position = r.position * s
 		t.size = r.size * s
 		t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -100,7 +99,6 @@ func _build_image_parts() -> void:
 		img.add_child(t)
 		parts.append(t)
 
-# Cadangan kalau Backdrop kosong: deretan tombol.
 func _build_button_parts() -> void:
 	var row := HBoxContainer.new()
 	row.position = Vector2(0, 400)
@@ -131,7 +129,6 @@ func close() -> void:
 	playing = false
 	input.clear()
 
-# Mbah Yan datang: panel ditutup supaya pemain bisa sembunyi. Progres tetap tersimpan.
 func _process(_delta: float) -> void:
 	if root == null:
 		return

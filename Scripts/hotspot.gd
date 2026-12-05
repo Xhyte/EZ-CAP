@@ -52,7 +52,6 @@ func _go(dest: String) -> void:
 	if dest == "":
 		push_warning("Hotspot '%s': scene tujuan kosong." % name)
 		return
-	# catat scene saat ini agar bisa kembali (mis. keluar dari loker)
 	GameState.previous_scene = get_tree().current_scene.scene_file_path
 	var hold := hold_time if door_sound else 0.0
 	SceneManager.go_to(dest, 0.4, hold, door_sound)

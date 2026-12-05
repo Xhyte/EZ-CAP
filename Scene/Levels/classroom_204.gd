@@ -14,6 +14,23 @@ func _ready() -> void:
 	if not GameState.narrative_flags.has("204_intro"):
 		GameState.narrative_flags["204_intro"] = true
 		_intro_ruang()
+	_hint_setelah_menit()
+
+func _hint_setelah_menit() -> void:
+	if GameState.narrative_flags.has("204_hint_once"):
+		return
+	var waktu_bermain := 0.0
+	while GameState.stage_selesai < 4 and is_inside_tree():
+		await get_tree().create_timer(1.0, false).timeout
+		if GameState.stage_selesai >= 4 or not is_inside_tree():
+			return
+		if not GameState.is_calm() and not GameState.threat_active \
+				and not puzzle.root.visible and not closeup_kertas.visible:
+			waktu_bermain += 1.0
+			if waktu_bermain >= 60.0:
+				GameState.narrative_flags["204_hint_once"] = true
+				await Dialog.say([["", "Coba lihat kamus untuk mencocokkan kata dengan yang ada di papan tulis!"]])
+				return
 
 func _intro_ruang() -> void:
 	await get_tree().create_timer(0.3).timeout

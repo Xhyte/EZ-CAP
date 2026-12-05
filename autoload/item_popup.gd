@@ -1,8 +1,4 @@
 extends CanvasLayer
-# Close-up item: gambar di tengah layar + keterangan + tombol Tutup.
-# Pemakaian:  await ItemPopup.tampil([gambar], "Keterangan")
-# gambar boleh lebih dari satu (ditumpuk). potong = true: tepi transparan dibuang (untuk kepingan).
-
 signal closed
 
 var root: Control

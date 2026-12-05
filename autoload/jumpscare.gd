@@ -47,7 +47,6 @@ func _restore_default() -> void:
 	image.offset_right = _default_offsets[2]
 	image.offset_bottom = _default_offsets[3]
 
-# Jumpscare dari scene buatan sendiri (tata letak diatur di editor).
 func play_scene(scene: PackedScene, duration := 1.0) -> void:
 	print("PLAY_SCENE dipanggil: ", scene.resource_path)
 	var node := scene.instantiate() as Control

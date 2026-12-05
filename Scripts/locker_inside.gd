@@ -10,7 +10,7 @@ extends "res://Scripts/level_base.gd"
 @export var door_sound: AudioStream = preload("res://Sound/smashing-door.mp3")
 @export var door_delay := 1.0             # jeda setelah suara pintu sebelum langkah terdengar
 @export var eye_posisi: Array[Rect2] = []   # tiap titik: Position (x,y) + Size (lebar,tinggi). Kosong = pakai Eye di editor
-@export var eye_rotasi: Array[float] = []   # derajat, urutannya sama dengan eye_posisi (kurang dari itu = pakai rotasi Eye di editor)
+@export var eye_rotasi: Array[float] = []   # derajat, urutannya sama dengan eye_posisi 
 @export var intip_min := 1.0                  # lama dia menatap ke dalam (detik, acak min..max)
 @export var intip_max := 1.8
 @export var jeda_min := 1.5                   # lama dia menghilang sebelum muncul lagi
@@ -26,7 +26,7 @@ extends "res://Scripts/level_base.gd"
 @onready var eye: Control = $Eye
 @onready var footsteps = $Footsteps
 @onready var lapisan: ColorRect = $Gelap
-var eye_home := Vector2.ZERO             # tempat mata mengintip (posisi Eye di editor)
+var eye_home := Vector2.ZERO             # tempat mata mengintip
 var eye_size := Vector2.ZERO
 var eye_rot := 0.0
 var gelap_base := 0.3
@@ -64,7 +64,6 @@ func _process(delta: float) -> void:
 	if presence_left > 0.0:
 		presence_left -= delta
 
-# Jalan pintas untuk menguji: tekan T.
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_T:
 		start_threat()
@@ -75,7 +74,6 @@ func start_threat() -> void:
 	threat_running = true
 	_lock_exit(true)
 
-	# 0. Dia membuka pintu kelas
 	show_message("Pintu terbuka... dia masuk.")
 	await _wait(1.0)
 	if not is_inside_tree():
@@ -90,7 +88,6 @@ func start_threat() -> void:
 	hum_player.play()
 	create_tween().tween_property(hum_player, "volume_db", -22.0, approach_time)
 
-	# 1. Langkah makin dekat
 	if footsteps.stream:
 		footsteps.volume_db = -20.0
 		footsteps.play()
@@ -99,7 +96,6 @@ func start_threat() -> void:
 	if not is_inside_tree():
 		return
 
-	# 2. Mbah Yan ada di kelas: mata turun pelan, QTE berulang sampai waktunya habis
 	if GameState.tutorial_201 == 1:
 		await Dialog.say([
 			["Ez", "Dia sudah masuk. Jangan bergerak.", "serius"],
@@ -128,7 +124,6 @@ func start_threat() -> void:
 	eye.visible = false
 	lapisan.color.a = gelap_base
 
-	# 3. Langkah menjauh, baru boleh keluar
 	show_message("Langkah menjauh...")
 	var tw := create_tween()
 	tw.tween_property(hum_player, "volume_db", -50.0, leave_time)
@@ -142,7 +137,6 @@ func start_threat() -> void:
 	show_message("Sudah aman.")
 	_lock_exit(false)
 	threat_running = false
-	# Dialog pasca-loker di kelas 201 hanya boleh muncul setelah tutorial ancaman selesai.
 	if GameState.tutorial_201 == 1:
 		GameState.narrative_flags["201_event_selesai"] = true
 
@@ -160,7 +154,6 @@ func _kedip_loop() -> void:
 	var terakhir := -1
 	await _wait(randf_range(1.0, 2.5))              # jeda sebelum kemunculan pertama
 	while presence_left > 0.0 and is_inside_tree():
-		# pilih tempat muncul (tidak sama dengan yang sebelumnya)
 		if eye_posisi.size() > 0:
 			var i := randi() % eye_posisi.size()
 			if eye_posisi.size() > 1 and i == terakhir:
@@ -173,7 +166,6 @@ func _kedip_loop() -> void:
 			eye.position = eye_home
 			eye.size = eye_size
 			eye.rotation_degrees = eye_rot
-		# muncul mendadak, lampu berkedip sekali
 		eye.visible = true
 		lapisan.color.a = 0.8
 		await _wait(0.07)
@@ -183,7 +175,6 @@ func _kedip_loop() -> void:
 		await _wait(randf_range(intip_min, intip_max))   # menatap ke dalam
 		if not is_inside_tree():
 			return
-		# hilang mendadak
 		eye.visible = false
 		lapisan.color.a = gelap_base
 		await _wait(randf_range(jeda_min, jeda_max))     # menghilang

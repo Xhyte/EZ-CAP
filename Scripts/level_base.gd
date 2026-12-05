@@ -13,7 +13,6 @@ func _ready() -> void:
 	if lampu:
 		lampu.base_darkness = gelap
 		lampu.dark.modulate.a = gelap
-	# _ready anak dijalankan lebih dulu, jadi semua hotspot sudah terdaftar
 	for h in get_tree().get_nodes_in_group("hotspots"):
 		h.message_requested.connect(show_message)
 

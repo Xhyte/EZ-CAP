@@ -19,7 +19,6 @@ func _ready() -> void:
 
 func _intro_ruang() -> void:
 	await get_tree().create_timer(0.3).timeout
-	# Selesaikan panel intro dulu agar Raini tidak terlihat di balik dialog.
 	await Dialog.say([
 		["", "Di meja guru ada radio tua dengan slot kaset yang kosong. Di pojok, satu kursi tertarik keluar."],
 	])
@@ -29,7 +28,6 @@ func _intro_ruang() -> void:
 		["Ez", "Mungkin. Dia belum mau dilihat.", "waspada"],
 	])
 
-# Raini muncul sebentar setelah panel intro ditutup, lalu hilang sebelum dialog reaksi.
 func _munculkan_raini() -> void:
 	raini.visible = true
 	get_tree().call_group("flicker_light", "flicker_now")
@@ -91,6 +89,7 @@ func _on_solved() -> void:
 		["Karani", "Dia... pergi?", "cemas"],
 		["Ez", "Belum. Belum waktunya.", "waspada"],
 		["Ez", "Ayo. Jalan berikutnya sudah terbuka.", "serius"],
+		["", "Sepertinya ada pintu yang terbuka."],
 	])
 
 func _on_wrong_answer() -> void:

@@ -24,7 +24,6 @@ func say(text: String) -> void:
 	if info:
 		info.text = text
 
-# Mbah Yan datang: tutup otomatis supaya pemain bisa sembunyi.
 func _process(_delta: float) -> void:
 	if visible and GameState.threat_active:
 		close()

@@ -1,10 +1,10 @@
 extends Button
 
-@export var stage_manual := 0   # 0 = otomatis dari nama scene
+@export var stage_manual := 0   
 
 func _ready() -> void:
 	if not OS.is_debug_build():
-		queue_free()            # hilang otomatis di build rilis
+		queue_free()            
 		return
 	text = "TES: selesaikan stage %d" % _stage()
 

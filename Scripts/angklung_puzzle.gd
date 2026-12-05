@@ -87,7 +87,6 @@ func _build() -> void:
 	close_btn.pressed.connect(close)
 	bottom.add_child(close_btn)
 
-# Satu gambar angklung besar + area klik tak terlihat di atas tiap tabung.
 func _build_image_tubes() -> void:
 	var s := SHOW_SIZE / IMG_SIZE
 	var img := TextureRect.new()
@@ -100,7 +99,7 @@ func _build_image_tubes() -> void:
 	for i in tube_rects.size():
 		var r := tube_rects[i]
 		var t := ColorRect.new()
-		t.color = Color(1, 0.85, 0.4, 0.0)      # alpha 0 = tak terlihat (ubah ke 0.3 untuk mengecek posisi)
+		t.color = Color(1, 0.85, 0.4, 0.0)    
 		t.position = r.position * s
 		t.size = r.size * s
 		t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -108,7 +107,6 @@ func _build_image_tubes() -> void:
 		img.add_child(t)
 		tubes.append(t)
 
-# Cadangan kalau Backdrop kosong: tombol angka.
 func _build_number_tubes() -> void:
 	var row := HBoxContainer.new()
 	row.position = Vector2(0, 400)
@@ -138,7 +136,6 @@ func play_tape() -> void:
 	if melody_sound:
 		tape.play()
 
-# Mbah Yan datang: panel ditutup supaya pemain bisa sembunyi.
 func _process(_delta: float) -> void:
 	if root == null:
 		return

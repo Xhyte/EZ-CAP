@@ -37,6 +37,5 @@ func _set_on(value: bool, instant := false) -> void:
 		func(v): mat.set_shader_parameter("intensity", v),
 		mat.get_shader_parameter("intensity"), target, fade_time)
 
-# Untuk dipakai nanti (cek apakah suatu titik sedang tersorot)
 func is_lit(screen_pos: Vector2) -> bool:
 	return is_on and screen_pos.distance_to(dark.get_local_mouse_position()) < radius

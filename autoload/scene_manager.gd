@@ -7,8 +7,6 @@ var sfx := AudioStreamPlayer.new()     # pemutar suara transisi (mis. pintu)
 func _ready() -> void:
 	add_child(sfx)
 
-# hold  = lama layar tetap hitam sebelum pindah scene
-# sound = suara yang diputar saat transisi dimulai (boleh kosong)
 func go_to(path: String, duration := 0.2, hold := 0.0, sound: AudioStream = null) -> void:
 	if busy:
 		return                       # cegah klik ganda saat transisi

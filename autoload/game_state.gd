@@ -109,7 +109,6 @@ func reset() -> void:
 	simon_scare = false
 
 # Coba lagi setelah game over: sanity penuh lagi, progres stage tetap.
-# (Mau ulang dari awal? ganti pemanggilnya di game_over.gd menjadi GameState.reset())
 func retry() -> void:
 	sanity = MAX_SANITY
 	_clear_state()

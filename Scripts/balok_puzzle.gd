@@ -56,7 +56,6 @@ func _build() -> void:
 	info.add_theme_constant_override("outline_size", 8)
 	root.add_child(info)
 
-	# tinggi tiap baris = rata-rata proporsi gambar di baris itu
 	var heights: Array[float] = []
 	for row in 3:
 		var total := 0.0
@@ -116,7 +115,6 @@ func open() -> void:
 func close() -> void:
 	root.visible = false
 
-# Mbah Yan datang: panel ditutup supaya pemain bisa sembunyi. Progres tetap tersimpan.
 func _process(_delta: float) -> void:
 	if root == null:
 		return
@@ -128,7 +126,6 @@ func _acak() -> void:
 	for i in 9:
 		GameState.balok_rot.append(randi_range(1, 3))   # semua balok perlu diputar
 
-# Saat berdiri (90/270 derajat) gambar diperkecil supaya muat di kotak yang sama.
 func _skala(i: int, rot: int) -> Vector2:
 	if rot % 2 == 0:
 		return Vector2.ONE
@@ -152,7 +149,6 @@ func _refresh() -> void:
 func _on_cell(i: int) -> void:
 	if _selesai:
 		return
-	# slot kosong: pasang balok yang hilang kalau sudah ditemukan
 	if i == index_hilang and not GameState.balok_terpasang:
 		if GameState.punya_balok:
 			GameState.balok_terpasang = true
@@ -187,7 +183,6 @@ func _cek() -> void:
 	close()
 	solved.emit()
 
-# Potong bingkai hitam dan tepi transparan tiap gambar balok.
 func _siapkan_gambar() -> void:
 	for tex in balok_gambar:
 		if tex == null:

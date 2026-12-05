@@ -1,7 +1,4 @@
 extends CanvasLayer
-# Layar game over. Muncul otomatis saat GameState.died dikirim (sanity habis).
-# Seluruh UI dibuat lewat kode, jadi tidak perlu scene.
-
 const MAIN_MENU := "res://Scene/Ui/main_menu.tscn"
 const RETRY_SCENE := "res://Scene/Levels/corridor.tscn"   # tujuan setelah "Coba Lagi"
 

@@ -1,7 +1,13 @@
 extends "res://Scripts/level_base.gd"
 
+@onready var hover_label: Label = $HoverHint/Label
+
 func _ready() -> void:
 	super()
+	for nomor in range(201, 206):
+		var pintu: Control = get_node("pintu%d" % nomor)
+		pintu.mouse_entered.connect(_tampilkan_info_pintu.bind("Ruang %d" % nomor))
+		pintu.mouse_exited.connect(_sembunyikan_info_pintu)
 	_pasang_gelap()
 	if GameState.stage_selesai >= 2 and not GameState.narrative_flags.has("gamelan"):
 		GameState.narrative_flags["gamelan"] = true
@@ -11,6 +17,13 @@ func _ready() -> void:
 	if not GameState.narrative_flags.has("corridor_first_visit"):
 		GameState.narrative_flags["corridor_first_visit"] = true
 		_intro_koridor()
+
+func _tampilkan_info_pintu(teks: String) -> void:
+	hover_label.text = teks
+	hover_label.show()
+
+func _sembunyikan_info_pintu() -> void:
+	hover_label.hide()
 
 func _intro_koridor() -> void:
 	await get_tree().create_timer(0.35).timeout
@@ -53,10 +66,6 @@ func _serahkan_topi() -> void:
 		["Karani", "Apa masih ada yang bisa kita lakukan?", "cemas"],
 		["Ez", "Kita sudah melakukan yang kita bisa. Sekarang kamu harus keluar.", "serius"],
 	])
-	var suara := AudioStreamPlayer.new()
-	suara.stream = load("res://Sound/Door opening.mp3")
-	add_child(suara)
-	suara.play()
 	GameState.selesaikan_stage(5)
 	await Dialog.say([
 		["", "Di ujung koridor, terdengar bunyi pintu ganda bergeser. Udara dingin menyusup masuk."],

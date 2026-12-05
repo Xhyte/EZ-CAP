@@ -1,12 +1,12 @@
 extends Control
-# Prolog: gambar diam + teks mengetik + suara. Seluruh UI dibuat lewat kode.
+# Prolog: gambar diam + teks mengetik + suara.
 # Klik kiri / Space = lanjut. Klik kanan atau tombol "Lewati" = langsung ke game.
 
 @export_file("*.tscn") var next_scene := "res://Scene/Levels/corridor.tscn"
-@export var bg_kelas: Texture2D       # kosong = otomatis pakai gambar kelas bawaan
-@export var bg_lorong: Texture2D      # kosong = otomatis pakai gambar koridor bawaan
-@export var karani: Texture2D         # seret gambar Karani dari FileSystem ke sini
-@export var ez: Texture2D             # seret gambar Ez dari FileSystem ke sini
+@export var bg_kelas: Texture2D       
+@export var bg_lorong: Texture2D      
+@export var karani: Texture2D         
+@export var ez: Texture2D             
 
 const DEFAULT_KELAS := "res://Assets/kelas pintu kanan.png"
 const DEFAULT_LORONG := "res://Assets/Coridor.png"
@@ -287,7 +287,7 @@ func _bg_for(key: String) -> Texture2D:
 			return bg_lorong
 	return null
 
-# Pindah latar dengan crossfade + zoom sangat pelan (Ken Burns).
+# Pindah latar dengan crossfade + zoom sangat pelan
 func _set_bg(tex: Texture2D) -> void:
 	if tex == _bg_tex:
 		return

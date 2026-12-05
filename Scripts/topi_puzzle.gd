@@ -47,7 +47,6 @@ func _build() -> void:
 		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(img)
 
-	# bayangan samar tiap kepingan di tempat aslinya (petunjuk)
 	for i in mini(9, kepingan_gambar.size()):
 		var g := TextureRect.new()
 		g.texture = kepingan_gambar[i]

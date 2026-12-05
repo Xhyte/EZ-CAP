@@ -14,12 +14,13 @@ func _ready() -> void:
 	$ThreatDirector.caught.connect(_tertangkap)
 	match GameState.tutorial_201:
 		0:
-			_awal()
+			if not GameState.narrative_flags.has("201_intro"):
+				GameState.narrative_flags["201_intro"] = true
+				_awal()
 		1:
 			if GameState.narrative_flags.has("201_event_selesai"):
 				_setelah_loker()
 			else:
-				# Jangan tampilkan dialog keluar loker sebelum event pengenalan selesai.
 				$ThreatDirector.trigger()
 		2:
 			_normal()
@@ -94,7 +95,6 @@ func _cek_stage1() -> void:
 	if GameState.punya_kunci and GameState.tutorial_201 == 2:
 		GameState.selesaikan_stage(1)
 
-# Pemain tidak sembunyi saat tutorial: ajari caranya, lalu ulangi ancamannya.
 func _tertangkap() -> void:
 	if GameState.tutorial_201 != 1 or GameState.is_dead:
 		return

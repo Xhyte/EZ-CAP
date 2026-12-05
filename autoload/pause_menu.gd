@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const MAIN_MENU := "res://Scene/Ui/main_menu.tscn"   # sesuaikan dengan lokasi main_menu.tscn
+const MAIN_MENU := "res://Scene/Ui/main_menu.tscn"   
 
 var menu: Control
 var settings: SettingsPanel

@@ -1,6 +1,5 @@
 extends CanvasLayer
 # HUD kiri atas: tombol pause + bar sanity, tampil di semua scene kecuali menu utama.
-# Seluruh UI dibuat lewat kode, jadi tidak perlu scene.
 
 const HIDDEN_SCENES := [
 	"res://Scene/Ui/main_menu.tscn",

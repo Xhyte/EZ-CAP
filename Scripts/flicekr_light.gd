@@ -42,7 +42,6 @@ func _flicker(n := -1) -> void:
 	if not override:
 		dark.modulate.a = base_darkness
 
-# Dipanggil dari luar:
 func flicker_now() -> void:
 	if override:
 		return
@@ -60,7 +59,6 @@ func hide_dark() -> void:
 	override = true
 	dark.visible = false
 	
-	# Berkedip selama `seconds` detik, lalu berhenti sendiri.
 func flicker_for(seconds: float) -> void:
 	if override:
 		return

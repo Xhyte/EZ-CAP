@@ -21,7 +21,6 @@ var _lewati := false
 const KIRI := ["Karani", "Kara"]
 const ALIAS := {"Kara": "Karani", "Mbak Asha": "Asha"}
 
-# nama ekspresi -> nama file (tanpa .png). "normal" wajib ada tiap karakter.
 const FOLDER := {
 	"Ez": "res://Assets/Ez/",
 	"Karani": "res://Assets/Kara/",
@@ -146,7 +145,7 @@ func _build() -> void:
 	row.add_theme_constant_override("separation", 20)
 	margin.add_child(row)
 
-	portrait = TextureRect.new()      # potret kecil lama, tidak dipakai lagi
+	portrait = TextureRect.new()      
 	portrait.visible = false
 	row.add_child(portrait)
 
@@ -198,8 +197,6 @@ func _lanjutkan_dialog() -> void:
 	else:
 		_advance = true
 
-# Pemakaian: await Dialog.say([["Ez", "Akhirnya kamu bangun.", "senang"], ["Karani", "Siapa kamu?"]])
-# Elemen ketiga (ekspresi) boleh dikosongkan: ekspresi terakhir dipakai terus.
 func say(lines: Array) -> void:
 	if _active:
 		return
