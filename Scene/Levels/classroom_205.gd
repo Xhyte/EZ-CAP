@@ -97,7 +97,7 @@ func _on_topi() -> void:
 		if jumlah_kepingan < 9:
 			await say_once("205_topi_incomplete", [
 				["Karani", "Belum semua kepingannya terkumpul.", "cemas"],
-				["Ez", "Cari sisanya dulu. Relief itu harus utuh.", "serius"],
+				["Ez", "Cari sisanya dulu. Relief itu harus utuh.", "bicara"],
 			])
 		topi_puzzle.open()
 
@@ -116,6 +116,6 @@ func _on_topi_solved() -> void:
 	GameState.punya_topi = true
 	await Dialog.say([
 		["Karani", "Ini punya siapa?", "bingung"],
-		["Ez", "Nanti kujelaskan. Kita keluar dulu.", "serius"],
+		["Ez", "Nanti kujelaskan. Kita keluar dulu.", "bicara"],
 	])
 	show_message("Ikat kepala didapat. Keluar dari kelas.")

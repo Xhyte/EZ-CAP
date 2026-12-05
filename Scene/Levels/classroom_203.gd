@@ -19,18 +19,18 @@ func _intro_lab() -> void:
 	await Dialog.say([
 		["", "Lab itu gelap. Di meja, beberapa tabung berisi cairan keruh."],
 		["Karani", "Ez... aku nggak bisa lihat apa-apa.", "takut"],
-		["Ez", "Kamu bawa cahaya sendiri.", "serius"],
+		["Ez", "Kamu bawa cahaya sendiri.", "bicara"],
 	])
 
 func _beri_senter() -> void:
 	await get_tree().create_timer(0.6).timeout
 	GameState.senter_diberi = true
 	await Dialog.say([
-		["Ez", "Pakai ini. Klik kanan untuk menyalakan atau mematikan senter.", "serius"],
+		["Ez", "Pakai ini. Klik kanan untuk menyalakan atau mematikan senter.", "bicara"],
 		["Karani", "Ini lab apa? Biologi?", "bingung"],
 		["Ez", "Dulu yang ngajar di sini sering lembur.", "waspada"],
 		["Karani", "Dosen?", "cemas"],
-		["Ez", "Dosen yang nggak pernah pulang.", "serius"],
+		["Ez", "Dosen yang nggak pernah pulang.", "bicara"],
 	])
 
 func _on_tabung() -> void:
@@ -46,7 +46,7 @@ func _on_solved() -> void:
 		["", "Ramuan sudah selesai. Untuk pertama kalinya, suasana lab terasa tenang."],
 		["Karani", "Selesai...", "lega"],
 		["Ez", "Gunakan ramuan ini untuk melelehkan kunci pintu berikutnya.", "serius"],
-		["Ez", "Untuk sekarang. Tetap pegang sentermu. Dia lebih sering datang kalau gelap.", "waspada"],
+		["Ez", "Untuk sekarang. Tetap pegang sentermu. Dia lebih sering datang kalau gelap.", "bicara"],
 		["Karani", "Siapa yang kamu maksud?", "cemas"],
 		["Ez", "Nanti.", "serius"],
 	])
@@ -58,5 +58,5 @@ func _on_wrong_answer() -> void:
 	await Dialog.say([
 		["Mbak Asha", "Bukan... bukan itu. Kamu bukan anakku.", "pucat"],
 		["Karani", "Ez, dia pikir aku anaknya?", "takut"],
-		["Ez", "Dia nggak melihatmu. Coba lagi.", "serius"],
+		["Ez", "Dia nggak melihatmu. Coba lagi.", "bicara"],
 	])

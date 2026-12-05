@@ -30,7 +30,7 @@ func _buka_kertas() -> void:
 		GameState.kertas_dilihat = true
 		await say_once("204_paper_found", [
 			["Karani", "Ini... kamusnya?", "bingung"],
-			["Ez", "Mungkin. Baca kata-katanya, lalu cocokkan dengan papan.", "serius"],
+			["Ez", "Mungkin. Baca kata-katanya, lalu cocokkan dengan papan.", "bicara"],
 		])
 	GameState.kertas_dilihat = true
 	closeup_kertas.open()
@@ -42,7 +42,7 @@ func _on_papan() -> void:
 		if not GameState.kertas_dilihat:
 			await say_once("204_board_hint", [
 				["Karani", "Ini huruf apa? Kok kayak bukan huruf.", "bingung"],
-				["Ez", "Aksara. Ada kamusnya di kelas ini. Cari dulu.", "serius"],
+				["Ez", "Aksara. Ada kamusnya di kelas ini. Cari dulu.", "bicara"],
 			])
 			return
 		puzzle.open()
@@ -55,12 +55,12 @@ func _on_solved() -> void:
 		["Karani", "Ini udah malam. Pulang ke mana?", "bingung"],
 		["Ez", "Ke sini.", "serius"],
 		["Karani", "Dia siapa, Ez?", "cemas"],
-		["Ez", "Orang-orang manggil dia Mbah Yan. Dia yang jaga tanah ini, sebelum ada kelas dan papan tulis.", "serius"],
+		["Ez", "Orang-orang manggil dia Mbah Yan. Dia yang jaga tanah ini, sebelum ada kelas dan papan tulis.", "bicara"],
 		["Karani", "Terus kenapa dia ngejar aku?", "takut"],
 		["Ez", "Tanahnya diganggu. Orang yang jaga sesuatu terlalu lama sendirian, lama-lama lupa mana yang dijaga, mana yang dikurung.", "sedih"],
 		["Karani", "Kamu kasihan sama dia?", "cemas"],
 		["Ez", "Aku cuma tahu.", "sedih"],
-		["Ez", "Tinggal satu pintu sebelum pintu yang paling akhir. Ayo.", "serius"],
+		["Ez", "Tinggal satu pintu sebelum pintu yang paling akhir. Ayo.", "bicara"],
 	])
 
 func _on_wrong_answer() -> void:
@@ -69,5 +69,5 @@ func _on_wrong_answer() -> void:
 	GameState.narrative_flags["204_wrong_once"] = true
 	await Dialog.say([
 		["Karani", "Bukan ini... aku harus baca petunjuknya lagi.", "cemas"],
-		["Ez", "Jangan menebak. Pilih kata yang memang tertulis di kertas.", "serius"],
+		["Ez", "Jangan menebak. Pilih kata yang memang tertulis di kertas.", "bicara"],
 	])

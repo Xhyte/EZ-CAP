@@ -43,7 +43,7 @@ func _on_radio() -> void:
 		if not GameState.kaset_dipasang:
 			await say_once("202_radio_hint", [
 				["Karani", "Slotnya kosong... tapi suaranya dari mana?", "bingung"],
-				["Ez", "Yang dia butuhin cuma kaset.", "serius"],
+				["Ez", "Yang dia butuhin cuma kaset.", "bicara"],
 			])
 		closeup_radio.open()
 
@@ -59,7 +59,7 @@ func _pasang_kaset() -> void:
 	closeup_radio.say("Kaset berputar... dengarkan baik-baik.")
 	puzzle.play_tape()
 	await Dialog.say([
-		["Ez", "Dengerin baik-baik. Yang pertama buat takut, yang kedua buat inget.", "serius"],
+		["Ez", "Dengerin baik-baik. Yang pertama buat takut, yang kedua buat inget.", "bicara"],
 		["", "Di sela getaran, terdengar bisikan yang nyaris tak tertangkap: 'bukan aku'."],
 		["Ez", "Itu bagian yang nggak pernah didengerin siapa-siapa.", "sedih"],
 		["Ez", "Sekarang coba tiru polanya di angklung. Dengerin jedanya.", "waspada"],
@@ -73,7 +73,7 @@ func _on_angklung() -> void:
 			["Karani", "Cuma satu? Satu bambu cuma bunyi satu nada, kan?", "bingung"],
 			["Ez", "Satu cukup. Yang diinget bukan nadanya.", "serius"],
 			["Karani", "Terus?", "cemas"],
-			["Ez", "Dengerin jedanya.", "waspada"],
+			["Ez", "Dengerin jedanya.", "bicara"],
 		])
 	else:
 		puzzle.open()
@@ -84,7 +84,7 @@ func _on_solved() -> void:
 		["Karani", "Kamu dengerin sampai habis.", "cemas"],
 		["Raini", "Yang lain nggak.", "sedih"],
 		["Karani", "Aku... percaya.", "tenang"],
-		["Raini", "Makasih.", "senyum"],
+		["Raini", "Makasih.", "normal"],
 		["Karani", "Dia... pergi?", "cemas"],
 		["Ez", "Belum. Belum waktunya.", "waspada"],
 		["Ez", "Ayo. Jalan berikutnya sudah terbuka.", "serius"],
@@ -97,5 +97,5 @@ func _on_wrong_answer() -> void:
 	await Dialog.say([
 		["", "Bunyi bambu itu sumbang. Dari sudut kelas terdengar getaran yang sama sebagai jawaban."],
 		["Raini", "Kamu juga nggak dengerin...", "sedih"],
-		["Ez", "Jangan buru-buru. Ingat jedanya.", "serius"],
+		["Ez", "Jangan buru-buru. Ingat jedanya.", "bicara"],
 	])
