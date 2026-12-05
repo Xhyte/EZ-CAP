@@ -3,6 +3,9 @@ extends "res://Scripts/level_base.gd"
 func _ready() -> void:
 	super()
 	_pasang_gelap()
+	if GameState.stage_selesai >= 2 and not GameState.narrative_flags.has("gamelan"):
+		GameState.narrative_flags["gamelan"] = true
+		Music.play_sekali(load("res://Sound/gamelan.mp3"))
 	if GameState.punya_topi and not GameState.topi_diberikan:
 		_serahkan_topi()
 	if not GameState.narrative_flags.has("corridor_first_visit"):

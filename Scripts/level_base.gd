@@ -3,6 +3,7 @@ extends Control
 @export var musik: AudioStream
 @export var musik_gelap: AudioStream   # dipakai setelah stage 3 (kalau diisi)
 @export var gelap := 0.5   # kegelapan dasar ruangan (0 = terang, 1 = hitam)
+@export var nama_ruang := ""   # contoh: "Ruang 201", kosong = tidak tampil
 @onready var message_label: Label = $MessageLabel
 var _tween: Tween
 
@@ -28,6 +29,22 @@ func _ready() -> void:
 			Music.stop() # setelah jeglek: hening kalau tidak ada musik gelap
 	elif musik:
 		Music.play(musik)
+
+	if nama_ruang != "":
+		var lapis := CanvasLayer.new()
+		lapis.layer = 55
+		add_child(lapis)
+		var lbl := Label.new()
+		lbl.text = nama_ruang
+		lbl.position = Vector2(0, 28)
+		lbl.size = Vector2(1920, 50)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 32)
+		lbl.add_theme_color_override("font_color", Color(0.9, 0.85, 0.75, 0.85))
+		lbl.add_theme_color_override("font_outline_color", Color.BLACK)
+		lbl.add_theme_constant_override("outline_size", 8)
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lapis.add_child(lbl)
 
 func say_once(key: String, lines: Array) -> void:
 	if GameState.narrative_flags.has(key):

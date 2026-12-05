@@ -15,6 +15,11 @@ extends "res://Scripts/level_base.gd"
 @export var intip_max := 1.8
 @export var jeda_min := 1.5                   # lama dia menghilang sebelum muncul lagi
 @export var jeda_max := 3.5
+@export var suara_dekat: Array[AudioStream] = []   # suara kecil acak di luar loker
+@export var suara_jeda_min := 2.0
+@export var suara_jeda_max := 5.0
+@export var suara_volume_min := -26.0
+@export var suara_volume_max := -14.0
 
 @onready var skill_check = $Skillcheck
 @onready var exit_slit = $ExitSlit
@@ -27,6 +32,8 @@ var eye_rot := 0.0
 var gelap_base := 0.3
 
 var door_player := AudioStreamPlayer.new()
+var hum_player := AudioStreamPlayer.new()
+var acak_player := AudioStreamPlayer.new()
 var threat_running := false
 var presence_left := 0.0                  # sisa waktu Mbah Yan di kelas (detik)
 
@@ -34,6 +41,13 @@ func _ready() -> void:
 	super._ready()
 	door_player.stream = door_sound
 	add_child(door_player)
+	var hum := load("res://Sound/Fluorescent Light Humming.mp3")
+	if hum is AudioStreamMP3:
+		hum.loop = true
+	hum_player.stream = hum
+	hum_player.volume_db = -50.0
+	add_child(hum_player)
+	add_child(acak_player)
 	eye.visible = false
 	eye_home = eye.position
 	eye_size = eye.size
@@ -73,6 +87,8 @@ func start_threat() -> void:
 		return
 
 	show_message("Langkah mendekat... jangan bergerak.")
+	hum_player.play()
+	create_tween().tween_property(hum_player, "volume_db", -22.0, approach_time)
 
 	# 1. Langkah makin dekat
 	if footsteps.stream:
@@ -92,6 +108,7 @@ func start_threat() -> void:
 		if not is_inside_tree():
 			return
 	presence_left = randf_range(presence_min, presence_max)
+	_suara_loop()
 	_kedip_loop()
 	while presence_left > 0.0:
 		skill_check.start()
@@ -113,6 +130,9 @@ func start_threat() -> void:
 
 	# 3. Langkah menjauh, baru boleh keluar
 	show_message("Langkah menjauh...")
+	var tw := create_tween()
+	tw.tween_property(hum_player, "volume_db", -50.0, leave_time)
+	tw.tween_callback(hum_player.stop)
 	if footsteps.stream:
 		create_tween().tween_property(footsteps, "volume_db", -40.0, leave_time)
 	await _wait(leave_time)
@@ -171,3 +191,13 @@ func _kedip_loop() -> void:
 			return
 	eye.visible = false
 	lapisan.color.a = gelap_base
+
+func _suara_loop() -> void:
+	await _wait(randf_range(suara_jeda_min, suara_jeda_max))
+	while presence_left > 0.0 and is_inside_tree():
+		if suara_dekat.size() > 0:
+			acak_player.stream = suara_dekat.pick_random()
+			acak_player.volume_db = randf_range(suara_volume_min, suara_volume_max)
+			acak_player.pitch_scale = randf_range(0.85, 1.05)
+			acak_player.play()
+		await _wait(randf_range(suara_jeda_min, suara_jeda_max))

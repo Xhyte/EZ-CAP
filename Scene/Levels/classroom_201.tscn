@@ -20,6 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_s62y4")
 musik = ExtResource("2_6sewj")
+nama_ruang = "201"
 
 [node name="Bg" type="TextureRect" parent="." unique_id=328140568]
 layout_mode = 1

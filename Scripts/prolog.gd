@@ -72,6 +72,8 @@ var _hum_tween: Tween
 var _type_tween: Tween
 var _index := 0
 var _typing := false
+var _ketik := AudioStreamPlayer.new()
+var _huruf := 0
 var _can_input := false
 var _done := false
 
@@ -118,39 +120,41 @@ func _build() -> void:
 	_dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dark)
+	move_child(_dark, _char.get_index())
 
-	var strip := ColorRect.new()
-	strip.color = Color(0, 0, 0, 0.68)
-	strip.position = Vector2(0, 820)
-	strip.size = Vector2(SCREEN.x, 260)
+	var strip := Panel.new()
+	strip.position = Vector2(80, 800)
+	strip.size = Vector2(1760, 240)
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var gaya := StyleBoxFlat.new()
+	gaya.bg_color = Color(0.05, 0.03, 0.03, 0.9)
+	gaya.border_color = Color(0.45, 0.08, 0.08)
+	gaya.set_border_width_all(3)
+	gaya.set_corner_radius_all(6)
+	strip.add_theme_stylebox_override("panel", gaya)
 	add_child(strip)
 
 	_label = Label.new()
 	_speaker_label = Label.new()
-	_speaker_label.position = Vector2(160, 830)
-	_speaker_label.size = Vector2(1600, 42)
-	_speaker_label.add_theme_font_size_override("font_size", 30)
+	_speaker_label.position = Vector2(104, 824)
+	_speaker_label.size = Vector2(1632, 46)
+	_speaker_label.add_theme_font_size_override("font_size", 34)
 	_speaker_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.5))
-	_speaker_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_speaker_label.add_theme_constant_override("outline_size", 6)
 	_speaker_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_speaker_label)
 
-	_label.position = Vector2(160, 870)
-	_label.size = Vector2(1600, 165)
+	_label.position = Vector2(104, 876)
+	_label.size = Vector2(1632, 150)
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("font_size", 40)
-	_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_label.add_theme_constant_override("outline_size", 8)
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_label.add_theme_font_size_override("font_size", 38)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_label)
 
 	var hint := Label.new()
 	hint.text = "klik / Space untuk lanjut"
-	hint.position = Vector2(SCREEN.x - 440, 1035)
+	hint.position = Vector2(SCREEN.x - 440, 1048)
 	hint.size = Vector2(400, 30)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hint.add_theme_font_size_override("font_size", 22)
@@ -163,17 +167,16 @@ func _build() -> void:
 
 	var skip := Button.new()
 	skip.text = "Lewati >>"
-	skip.position = Vector2(SCREEN.x - 260, 32)
-	skip.size = Vector2(220, 56)
 	skip.focus_mode = Control.FOCUS_NONE
-	skip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	skip.add_theme_font_size_override("font_size", 26)
-	skip.add_theme_stylebox_override("normal", _style(Color(0, 0, 0, 0.5)))
-	skip.add_theme_stylebox_override("hover", _style(Color(0.2, 0.2, 0.2, 0.7)))
-	skip.add_theme_stylebox_override("pressed", _style(Color(0.3, 0.3, 0.3, 0.8)))
+	skip.position = Vector2(1640, 30)
 	skip.pressed.connect(_finish)
 	add_child(skip)
-
+	add_child(_ketik)
+	_ketik.volume_db = -14.0
+	if ResourceLoader.exists("res://Sound/digital-text-sound.mp3"):
+		_ketik.stream = load("res://Sound/digital-text-sound.mp3")
+		
 	_hum = AudioStreamPlayer.new()
 	if ResourceLoader.exists(HUM_PATH):
 		_hum.stream = load(HUM_PATH)
@@ -181,6 +184,24 @@ func _build() -> void:
 			(_hum.stream as AudioStreamMP3).loop = true
 	add_child(_hum)
 
+func _process(_delta: float) -> void:
+	if not _typing or _ketik.stream == null:
+		return
+	var n := int(_label.visible_ratio * _label.text.length())
+	if n < _huruf + 2:
+		return
+	_huruf = n
+	match _speaker_label.text:
+		"":
+			return
+		"Ez":
+			_ketik.pitch_scale = randf_range(0.7, 0.85)
+		"Kara", "Karani":
+			_ketik.pitch_scale = randf_range(1.0, 1.15)
+		_:
+			_ketik.pitch_scale = randf_range(0.9, 1.1)
+	_ketik.play()
+	
 func _make_bg() -> TextureRect:
 	var r := TextureRect.new()
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -231,6 +252,8 @@ func _show_slide(i: int) -> void:
 	_set_bg(_bg_for(s.get("bg", "")))
 	create_tween().tween_property(_dark, "color:a", float(s.get("dark", 0.0)), 1.5)
 	_set_char(s.get("char", ""), s.get("expression", ""))
+	var warna := Color.WHITE if s.has("speaker") else Color(0.5, 0.5, 0.55)
+	create_tween().tween_property(_char, "self_modulate", warna, 0.15)
 	_set_hum(s.get("hum", _hum_on))
 	_speaker_label.text = s.get("speaker", "")
 	_speaker_label.visible = not _speaker_label.text.is_empty()
@@ -238,6 +261,7 @@ func _show_slide(i: int) -> void:
 	var text: String = s["text"]
 	_label.text = text
 	_label.visible_ratio = 0.0
+	_huruf = 0
 	_typing = true
 	if _type_tween:
 		_type_tween.kill()
@@ -319,7 +343,7 @@ func _set_char(key: String, expression := "") -> void:
 
 	var tex: Texture2D = null
 	var on_left := key == "karani"
-	var tint := Color(0.9, 0.9, 0.95) if key == "karani" else Color(0.55, 0.55, 0.65)
+	var tint := Color.WHITE
 	if expression != "":
 		var folder := "Kara" if key == "karani" else "Ez"
 		var files := {

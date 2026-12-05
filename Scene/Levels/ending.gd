@@ -16,7 +16,7 @@ func _ready() -> void:
 		["", "Cahaya putih memenuhi ambang pintu. Kara terlempar melewatinya."],
 		["Ez", "Jangan lupain aku.", "sedih"],
 		["Karani", "EZ!", "takut"],
-		["", "Pintu ganda menutup. Di baliknya, sosok Mbah Yan dan Ez perlahan berubah menjadi butiran debu putih."],
+		["", "Pintu ganda menutup. Di baliknya, sosok Mbah Yan dan Ez perlahan berubah menjadi butiran debu putih.", "hilang"],
 		["", "Wajah-wajah mahasiswa yang terperangkap di dinding akhirnya tenang. Satu per satu, mereka ikut menjadi cahaya dan menghilang."],
 		["", "Saat membuka mata, Kara kembali duduk di Kelas 201. Suara kampus ramai seperti biasa."],
 		["Teman", "Kar! Bangun, dosennya udah mau datang."],

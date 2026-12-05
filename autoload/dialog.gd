@@ -14,6 +14,9 @@ var _active := false
 var _typing := false
 var _advance := false
 var _session := 0
+var _ketik := AudioStreamPlayer.new()
+var _huruf := 0
+var _lewati := false
 
 const KIRI := ["Karani", "Kara"]
 const ALIAS := {"Kara": "Karani", "Mbak Asha": "Asha"}
@@ -77,8 +80,35 @@ const EKSPRESI := {
 func _ready() -> void:
 	layer = 80
 	_build()
+	add_child(_ketik)
+	_ketik.volume_db = -14.0
+	if ResourceLoader.exists("res://Sound/digital-text-sound.mp3"):
+		_ketik.stream = load("res://Sound/digital-text-sound.mp3")
 	root.visible = false
-
+	
+func _process(_delta: float) -> void:
+	if not _typing or _ketik.stream == null:
+		return
+	var n := int(text_label.visible_ratio * text_label.text.length())
+	if n < _huruf + 2:          # bunyi tiap 2 huruf
+		return
+	_huruf = n
+	if name_label.text == "":   # narasi: sunyi
+		return
+	match name_label.text:
+		"Ez":
+			_ketik.pitch_scale = randf_range(0.7, 0.85)
+		"Karani", "Kara":
+			_ketik.pitch_scale = randf_range(1.0, 1.15)
+		"Raini":
+			_ketik.pitch_scale = randf_range(1.25, 1.4)
+		"Asha", "Mbak Asha":
+			_ketik.pitch_scale = randf_range(0.9, 1.0)
+		_:
+			_ketik.pitch_scale = randf_range(0.9, 1.1)
+	_ketik.play()
+			
+			
 func _build() -> void:
 	root = Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -135,6 +165,13 @@ func _build() -> void:
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(text_label)
+	var lewati := Button.new()
+	lewati.text = "Lewati >>"
+	lewati.focus_mode = Control.FOCUS_NONE
+	lewati.add_theme_font_size_override("font_size", 26)
+	lewati.position = Vector2(1640, 30)
+	lewati.pressed.connect(_lewati_semua)
+	root.add_child(lewati)
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed \
@@ -170,11 +207,14 @@ func say(lines: Array) -> void:
 	var session := _session
 	_active = true
 	_ekspresi.clear()
+	_lewati = false
 	GameState.calm_begin()
 	root.visible = true
 	kiri.visible = false
 	kanan.visible = false
 	for line in lines:
+		if _lewati:
+			break
 		if session != _session:
 			return
 		var who: String = line[0]
@@ -185,6 +225,7 @@ func say(lines: Array) -> void:
 		text_label.text = text
 		text_label.visible_ratio = 0.0
 		_typing = true
+		_huruf = 0
 		_advance = false
 		_tween = create_tween()
 		_tween.tween_property(text_label, "visible_ratio", 1.0, maxf(0.3, text.length() * 0.03))
@@ -212,6 +253,11 @@ func cancel() -> void:
 	finished.emit()
 
 func _set_portrait(who: String, ekspresi := "") -> void:
+	if ekspresi == "hilang":
+		var t := create_tween()
+		t.tween_property(kanan, "modulate:a", 0.0, 1.2)
+		t.tween_callback(func(): kanan.visible = false)
+		return
 	var tokoh: String = ALIAS.get(who, who)
 	var sisi: TextureRect = null
 	if EKSPRESI.has(tokoh):
@@ -221,6 +267,22 @@ func _set_portrait(who: String, ekspresi := "") -> void:
 		if not EKSPRESI[tokoh].has(kunci):
 			push_warning("Ekspresi '%s' untuk %s tidak ada." % [kunci, tokoh])
 			kunci = "normal"
+		if tokoh == "Ez" and GameState.topi_diberikan and not kunci.begins_with("udeng"):
+			match kunci:
+				"senang", "senyum":
+					kunci = "udeng_senang"
+				"tawa":
+					kunci = "udeng_tawa"
+				_:
+					kunci = "udeng"
+		if tokoh == "Ez" and GameState.topi_diberikan and not kunci.begins_with("udeng"):
+			match kunci:
+				"senang", "senyum":
+					kunci = "udeng_senang"
+				"tawa":
+					kunci = "udeng_tawa"
+				_:
+					kunci = "udeng"
 		sisi = kiri if who in KIRI else kanan
 		sisi.texture = load(FOLDER[tokoh] + EKSPRESI[tokoh][kunci] + ".png")
 		sisi.visible = true
@@ -238,3 +300,10 @@ func _buat_sprite(pos: Vector2) -> TextureRect:
 	s.visible = false
 	root.add_child(s)
 	return s
+	
+func _lewati_semua() -> void:
+	_lewati = true
+	if _tween:
+		_tween.kill()
+	_typing = false
+	_advance = true

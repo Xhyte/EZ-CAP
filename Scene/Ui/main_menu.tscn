@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://0366gmarpcm4" path="res://Scripts/main_menu.gd" id="1_eseib"]
 [ext_resource type="Texture2D" uid="uid://csogv2j0h46te" path="res://Assets/Icon.png" id="2_fvfi7"]
+[ext_resource type="AudioStream" uid="uid://dtqmayc20xec" path="res://Sound/mystery-documentary-background-music-no-copyright-john-doe-lvkehouse.mp3" id="2_ksdot"]
+[ext_resource type="Texture2D" uid="uid://bokb4kvivet60" path="res://Assets/Coridor.png" id="2_lgpfl"]
 
 [sub_resource type="FontFile" id="FontFile_fvfi7"]
 cache/0/variation_coordinates = {}
@@ -32,6 +34,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_eseib")
+musik_menu = ExtResource("2_ksdot")
 
 [node name="Bg" type="ColorRect" parent="." unique_id=1295040096]
 layout_mode = 1
@@ -41,6 +44,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Foto" type="TextureRect" parent="." unique_id=1858677557]
+modulate = Color(0.47060168, 0.47060168, 0.47060168, 0.30588236)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_lgpfl")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Center" type="CenterContainer" parent="." unique_id=194617142]
 layout_mode = 1

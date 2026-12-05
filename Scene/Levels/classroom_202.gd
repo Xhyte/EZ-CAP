@@ -81,10 +81,13 @@ func _on_angklung() -> void:
 func _on_solved() -> void:
 	GameState.selesaikan_stage(2)
 	await Dialog.say([
-		["Karani", "Kamu dengerin sampai habis.", "cemas"],
-		["Raini", "Yang lain nggak.", "sedih"],
+		["", "Angklung itu bergetar sendiri, makin pelan, seperti seseorang yang menarik napas terakhirnya."],
+		["Raini", "Kamu dengerin sampai habis.", "sedih"],
+		["Karani", "Iya.", "cemas"],
+		["Raini", "Yang lain nggak."],
 		["Karani", "Aku... percaya.", "tenang"],
-		["Raini", "Makasih.", "normal"],
+		["Raini", "Makasih.", "senyum"],
+		["", "Sosok di bangku pojok memudar pelan. Kursinya kembali ke tempat semula, tanpa ada yang menariknya.", "hilang"],
 		["Karani", "Dia... pergi?", "cemas"],
 		["Ez", "Belum. Belum waktunya.", "waspada"],
 		["Ez", "Ayo. Jalan berikutnya sudah terbuka.", "serius"],

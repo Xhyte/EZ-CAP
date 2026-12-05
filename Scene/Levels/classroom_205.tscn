@@ -36,6 +36,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v214o")
+nama_ruang = "205"
 
 [node name="Bg" type="TextureRect" parent="." unique_id=328140568]
 layout_mode = 1

@@ -62,13 +62,13 @@ func tampil(gambar: Array, teks := "", potong := true, teks_tombol := "Tutup") -
 		var t := g as Texture2D
 		if t == null:
 			continue
-		var tr := TextureRect.new()
-		tr.texture = _potong(t) if potong else t
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		holder.add_child(tr)
+		var gbr := TextureRect.new()
+		gbr.texture = _potong(t) if potong else t
+		gbr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		gbr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		gbr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		gbr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(gbr)
 	label.text = teks
 	tombol.text = teks_tombol
 	tombol.reset_size()

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c3w2yhtijsiwx"
+path="res://.godot/imported/Mystery Documentary Background Music No Copyright  John Doe - LVKEHOUSE.mp3-31e62ed65940b3015d28f9d44ac39864.mp3str"
+
+[deps]
+
+source_file="res://Sound/Mystery Documentary Background Music No Copyright  John Doe - LVKEHOUSE.mp3"
+dest_files=["res://.godot/imported/Mystery Documentary Background Music No Copyright  John Doe - LVKEHOUSE.mp3-31e62ed65940b3015d28f9d44ac39864.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
