@@ -28,14 +28,14 @@ func _awal() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await Dialog.say([
 		["", "Bangku-bangku tertata rapi. Kelas itu terasa lebih dingin daripada yang Kara ingat."],
-		["Karani", "Ini kelasku. Tempat dudukku. Kenapa dingin banget?"],
-		["Ez", "Udah lama nggak ada yang duduk."],
-		["Karani", "Tapi baru tadi sore..."],
-		["Ez", "Tadi sore menurut siapa?"],
-		["Karani", "Itu... lemari kebuka sendiri, ya?"],
-		["Ez", "Dari tadi udah begitu. Inget-inget posisinya."],
-		["Karani", "Kenapa? Ada apa di situ?"],
-		["Ez", "Nanti juga tau sendiri. Untuk sekarang, cari jalan keluar dulu."],
+		["Karani", "Ini kelasku. Tempat dudukku. Kenapa dingin banget?", "cemas"],
+		["Ez", "Udah lama nggak ada yang duduk.", "serius"],
+		["Karani", "Tapi baru tadi sore...", "cemas"],
+		["Ez", "Tadi sore menurut siapa?", "serius"],
+		["Karani", "Itu... lemari kebuka sendiri, ya?", "kaget"],
+		["Ez", "Dari tadi udah begitu. Inget-inget posisinya.", "waspada"],
+		["Karani", "Kenapa? Ada apa di situ?", "cemas"],
+		["Ez", "Nanti juga tau sendiri. Untuk sekarang, cari jalan keluar dulu.", "serius"],
 	])
 
 func _ambil_kaset() -> void:
@@ -46,8 +46,8 @@ func _ambil_kaset() -> void:
 	if GameState.tutorial_201 == 0:
 		await Dialog.say([
 			["", "Label kaset itu hampir luntur. Hanya pesannya yang masih terbaca: 'dengarkan sampai habis'."],
-			["Karani", "Kaset apa ini? Ada huruf R di sudutnya."],
-			["Ez", "Bawa saja. Nanti kita dengarkan."],
+			["Karani", "Kaset apa ini? Ada huruf R di sudutnya.", "cemas"],
+			["Ez", "Bawa saja. Nanti kita dengarkan.", "waspada"],
 		])
 		await get_tree().create_timer(2.0).timeout
 		GameState.tutorial_201 = 1
@@ -62,25 +62,25 @@ func _ambil_kunci() -> void:
 	_cek_stage1()
 	await Dialog.say([
 		["", "Angka 202 tergores di gantungan kunci itu. Kuncinya masih hangat."],
-		["Karani", "Ini... tadi nggak ada di sini."],
-		["Ez", "Ada. Tadi kamu belum lihat."],
-		["Karani", "Punya siapa?"],
-		["Ez", "Punya yang udah nggak butuh."],
-		["Ez", "Kunci itu mungkin untuk pintu kelas sebelah. Kamu bisa."],
+		["Karani", "Ini... tadi nggak ada di sini.", "kaget"],
+		["Ez", "Ada. Tadi kamu belum lihat.", "serius"],
+		["Karani", "Punya siapa?", "cemas"],
+		["Ez", "Punya yang udah nggak butuh.", "serius"],
+		["Ez", "Kunci itu mungkin untuk pintu kelas sebelah. Kamu bisa.", "senyum"],
 	])
 
 func _setelah_loker() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await Dialog.say([
 		["", "Kara keluar dengan lutut gemetar. Kelas itu tidak berubah, tapi rasanya baru saja mengenalnya."],
-		["Karani", "Itu tadi... apa?"],
-		["Ez", "Yang punya rumah. Kita cuma numpang."],
-		["Ez", "Kalau ketukannya bunyi, jangan dilawan. Cari lemari."],
-		["Karani", "Aku nggak sanggup, Ez."],
-		["Ez", "Sanggup. Tadi kamu udah ngelakuinnya."],
-		["Karani", "Kok kamu tenang banget sih?! Kamu bilang mau ngelindungin aku!"],
-		["Ez", "Iya. Dari yang bisa kulawan. Yang tadi bukan."],
-		["Ez", "Tadi itu baru permulaan. Berdiri dulu. Pelan-pelan."],
+		["Karani", "Itu tadi... apa?", "takut"],
+		["Ez", "Yang punya rumah. Kita cuma numpang.", "serius"],
+		["Ez", "Kalau ketukannya bunyi, jangan dilawan. Cari lemari.", "waspada"],
+		["Karani", "Aku nggak sanggup, Ez.", "cemas"],
+		["Ez", "Sanggup. Tadi kamu udah ngelakuinnya.", "serius"],
+		["Karani", "Kok kamu tenang banget sih?! Kamu bilang mau ngelindungin aku!", "marah"],
+		["Ez", "Iya. Dari yang bisa kulawan. Yang tadi bukan.", "sedih"],
+		["Ez", "Tadi itu baru permulaan. Berdiri dulu. Pelan-pelan.", "tenang"],
 	])
 	GameState.tutorial_201 = 2
 	_cek_stage1()
@@ -105,9 +105,9 @@ func _tertangkap() -> void:
 			["Ez", "Kamu masih berdiri di situ. Jangan.", "serius"],
 			["Karani", "Dia... hampir...", "takut"],
 			["Ez", "Dengar baik-baik. Kalau ada langkah kaki lalu ketukan, kamu cuma punya beberapa detik.", "serius"],
-			["Ez", "Pergi ke lemari di pojok kelas dan sembunyi sebelum dia sampai."],
+			["Ez", "Pergi ke lemari di pojok kelas dan sembunyi sebelum dia sampai.", "waspada"],
 			["Karani", "Terus kalau dia masuk?", "cemas"],
-			["Ez", "Diam saja di dalam. Aku yang bilang kapan aman."],
+			["Ez", "Diam saja di dalam. Aku yang bilang kapan aman.", "serius"],
 		])
 	else:
 		await Dialog.say([

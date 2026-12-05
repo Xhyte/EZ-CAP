@@ -23,36 +23,36 @@ const CHAR_TOP := 80.0
 const SLIDES := [
 	{"text": "Kuliah hari itu panjang. Terlalu panjang.", "bg": "", "hum": true},
 	{"text": "Karani menunggu kelas berikutnya di Kelas 201.", "bg": ""},
-	{"speaker": "Kara", "text": "Kapan sih dosennya dateng...", "bg": ""},
+	{"speaker": "Kara", "text": "Kapan sih dosennya dateng...", "expression": "cemas", "bg": ""},
 	{"text": "Kelopak matanya terasa berat. Ia memejamkan mata sebentar.", "bg": ""},
 	{"text": "Karani tidak ingat kapan matanya terpejam.", "bg": ""},
 	{"text": "Saat terbangun, kelas sudah kosong.", "bg": "kelas", "dark": 0.35, "char": "karani", "hum": false},
-	{"speaker": "Kara", "text": "Eh... udah bubar?", "bg": "kelas", "dark": 0.35, "char": "karani"},
+	{"speaker": "Kara", "text": "Eh... udah bubar?", "bg": "kelas", "expression": "cemas", "dark": 0.35, "char": "karani"},
 	{"text": "Bangku-bangku kosong. Tas dan buku masih tertinggal, tapi debu menutupi ruangan.", "bg": "kelas", "dark": 0.6, "char": "karani"},
-	{"speaker": "Kara", "text": "Jam berapa sih ini...", "bg": "kelas", "dark": 0.7, "char": "karani"},
+	{"speaker": "Kara", "text": "Jam berapa sih ini...", "bg": "kelas", "expression": "bingung", "dark": 0.7, "char": "karani"},
 	{"text": "Jam di HP berhenti di 03.00. Tidak ada sinyal. Tidak ada notifikasi.", "bg": "kelas", "dark": 0.72, "char": "karani"},
-	{"speaker": "Kara", "text": "Halo...? Ada orang?", "bg": "kelas", "dark": 0.72, "char": "karani"},
+	{"speaker": "Kara", "text": "Halo...? Ada orang?", "bg": "kelas", "expression": "cemas", "dark": 0.72, "char": "karani"},
 	{"text": "Kopi di meja berhenti mengepul. Seolah baru saja ada yang meniupnya.", "bg": "kelas", "dark": 0.78, "char": "karani"},
 	{"text": "Bangku paling belakang tadi kosong. Kara yakin.", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Akhirnya kamu bangun.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "S-siapa di situ?!", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Pelan-pelan. Nanti yang lain ikut bangun.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "Yang... lain?", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Becanda. Anggep aja gitu.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "Kamu siapa? Ini kampus, bukan tempat main.", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Ez.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "Ez, kamu ngapain di sini malem-malem?", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Nungguin kamu.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "Aku?", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Dari kamu masuk ke sini.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "Masuk apanya? Aku di kelas dari tadi. Aku cuma merem sebentar!", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Di sini nggak ada yang namanya sebentar.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "Aku mau pulang.", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Iya. Makanya aku di sini.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Ez", "text": "Aku bakal nemenin kamu keluar. Nggak usah takut. Aku pelindungmu. Setidaknya buat sekarang.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Kara", "text": "'Buat sekarang' itu maksudnya apa?", "bg": "kelas", "dark": 0.82, "char": "karani"},
-	{"speaker": "Ez", "text": "Yang penting kamu nggak sendirian.", "bg": "kelas", "dark": 0.82, "char": "ez"},
-	{"speaker": "Ez", "text": "Kita mulai dari sini.", "bg": "kelas", "dark": 0.82, "char": "ez"},
+	{"speaker": "Ez", "text": "Akhirnya kamu bangun.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "S-siapa di situ?!", "bg": "kelas", "expression": "kaget", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Pelan-pelan. Nanti yang lain ikut bangun.", "bg": "kelas", "expression": "tenang", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Yang... lain?", "bg": "kelas", "expression": "bingung", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Becanda. Anggep aja gitu.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Kamu siapa? Ini kampus, bukan tempat main.", "bg": "kelas", "expression": "bingung", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Ez.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Ez, kamu ngapain di sini malem-malem?", "bg": "kelas", "expression": "cemas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Nungguin kamu.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Aku?", "bg": "kelas", "expression": "cemas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Dari kamu masuk ke sini.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Masuk apanya? Aku di kelas dari tadi. Aku cuma merem sebentar!", "bg": "kelas", "expression": "cemas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Di sini nggak ada yang namanya sebentar.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "Aku mau pulang.", "bg": "kelas", "expression": "cemas", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Iya. Makanya aku di sini.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Ez", "text": "Aku bakal nemenin kamu keluar. Nggak usah takut. Aku pelindungmu. Setidaknya buat sekarang.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Kara", "text": "'Buat sekarang' itu maksudnya apa?", "bg": "kelas", "expression": "bingung", "dark": 0.82, "char": "karani"},
+	{"speaker": "Ez", "text": "Yang penting kamu nggak sendirian.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
+	{"speaker": "Ez", "text": "Kita mulai dari sini.", "bg": "kelas", "expression": "serius", "dark": 0.82, "char": "ez"},
 ]
 
 var _bg_front: TextureRect
@@ -62,6 +62,7 @@ var _drifts := {}
 var _dark: ColorRect
 var _char: TextureRect
 var _char_key := ""
+var _char_expression := ""
 var _char_tween: Tween
 var _speaker_label: Label
 var _label: Label
@@ -229,7 +230,7 @@ func _show_slide(i: int) -> void:
 	var s: Dictionary = SLIDES[i]
 	_set_bg(_bg_for(s.get("bg", "")))
 	create_tween().tween_property(_dark, "color:a", float(s.get("dark", 0.0)), 1.5)
-	_set_char(s.get("char", ""))
+	_set_char(s.get("char", ""), s.get("expression", ""))
 	_set_hum(s.get("hum", _hum_on))
 	_speaker_label.text = s.get("speaker", "")
 	_speaker_label.visible = not _speaker_label.text.is_empty()
@@ -287,36 +288,68 @@ func _drift(rect: TextureRect) -> void:
 	t.tween_property(rect, "scale", Vector2(1.08, 1.08), 40.0)
 	_drifts[rect] = t
 
-func _set_char(key: String) -> void:
-	if key == _char_key:
+func _set_char(key: String, expression := "") -> void:
+	if key == "" and expression == "":
+		if key == _char_key:
+			return
+		_char_key = key
+		_char_expression = ""
+		if _char_tween:
+			_char_tween.kill()
+		_char_tween = create_tween()
+		_char_tween.tween_property(_char, "modulate:a", 0.0, 0.3)
+		return
+	if key == "" and expression != "":
+		key = _char_key
+	if key == "":
+		return
+	if expression == "":
+		expression = _char_expression
+	var character_changed := key != _char_key
+	var expression_changed := expression != "" and expression != _char_expression
+	if not character_changed and not expression_changed:
 		return
 	_char_key = key
+	if expression != "":
+		_char_expression = expression
 	if _char_tween:
 		_char_tween.kill()
 	_char_tween = create_tween()
-	_char_tween.tween_property(_char, "modulate:a", 0.0, 0.3)
+	_char_tween.tween_property(_char, "modulate:a", 0.0, 0.2)
 
 	var tex: Texture2D = null
-	var on_left := true
-	var tint := Color.WHITE
-	match key:
-		"karani":
+	var on_left := key == "karani"
+	var tint := Color(0.9, 0.9, 0.95) if key == "karani" else Color(0.55, 0.55, 0.65)
+	if expression != "":
+		var folder := "Kara" if key == "karani" else "Ez"
+		var files := {
+			"Kara": {
+				"cemas": "Kara2_20261126143933", "bingung": "Kara2_20261126143933",
+				"takut": "Kara2_20261126143955", "kaget": "Kara2_20261126143945",
+				"sedih": "Kara2_20261126143925", "tenang": "Kara2_20261126143520",
+				"senang": "Kara2_20261126143439", "senyum": "Kara2_20261126143420",
+			},
+			"Ez": {
+				"serius": "Tak_berjudul276_20261125163220", "waspada": "Tak_berjudul276_20261125163239",
+				"sedih": "Tak berjudul276_20261124231614", "tenang": "Tak berjudul276_20261124232633",
+				"senang": "Tak berjudul276_20261124231941", "senyum": "Tak berjudul276_20261124232012",
+			},
+		}
+		if files[folder].has(expression):
+			tex = load("res://Assets/%s/%s.png" % [folder, files[folder][expression]]) as Texture2D
+	if tex == null:
+		if key == "karani":
 			tex = karani
-			on_left = true
-			tint = Color(0.9, 0.9, 0.95)
-		"ez":
+		elif key == "ez":
 			tex = ez
-			on_left = false
-			tint = Color(0.55, 0.55, 0.65)         # gelap, nyaris siluet
-	if tex == null:                               # tidak ada gambar: karakter hanya menghilang
+	if tex == null:
 		return
 	_char_tween.tween_callback(func():
 		_char.texture = tex
 		_char.position = Vector2(
 				80.0 if on_left else SCREEN.x - 80.0 - CHAR_BOX.x, CHAR_TOP)
 		_char.modulate = Color(tint.r, tint.g, tint.b, 0.0))
-	_char_tween.tween_property(_char, "modulate:a", 1.0, 1.0)
-
+	_char_tween.tween_property(_char, "modulate:a", 1.0, 0.5)
 func _set_hum(on: bool) -> void:
 	if on == _hum_on:
 		return

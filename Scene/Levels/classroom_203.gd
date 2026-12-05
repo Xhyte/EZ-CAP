@@ -18,19 +18,19 @@ func _intro_lab() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await Dialog.say([
 		["", "Lab itu gelap. Di meja, beberapa tabung berisi cairan keruh."],
-		["Karani", "Ez... aku nggak bisa lihat apa-apa."],
-		["Ez", "Kamu bawa cahaya sendiri."],
+		["Karani", "Ez... aku nggak bisa lihat apa-apa.", "takut"],
+		["Ez", "Kamu bawa cahaya sendiri.", "serius"],
 	])
 
 func _beri_senter() -> void:
 	await get_tree().create_timer(0.6).timeout
 	GameState.senter_diberi = true
 	await Dialog.say([
-		["Ez", "Pakai ini. Klik kanan untuk menyalakan atau mematikan senter."],
-		["Karani", "Ini lab apa? Biologi?"],
-		["Ez", "Dulu yang ngajar di sini sering lembur."],
-		["Karani", "Dosen?"],
-		["Ez", "Dosen yang nggak pernah pulang."],
+		["Ez", "Pakai ini. Klik kanan untuk menyalakan atau mematikan senter.", "serius"],
+		["Karani", "Ini lab apa? Biologi?", "bingung"],
+		["Ez", "Dulu yang ngajar di sini sering lembur.", "waspada"],
+		["Karani", "Dosen?", "cemas"],
+		["Ez", "Dosen yang nggak pernah pulang.", "serius"],
 	])
 
 func _on_tabung() -> void:
@@ -44,11 +44,11 @@ func _on_solved() -> void:
 	await $FlickerLight.flicker_now()
 	await Dialog.say([
 		["", "Ramuan sudah selesai. Untuk pertama kalinya, suasana lab terasa tenang."],
-		["Karani", "Selesai..."],
-		["Ez", "Gunakan ramuan ini untuk melelehkan kunci pintu berikutnya."],
-		["Ez", "Untuk sekarang. Tetap pegang sentermu. Dia lebih sering datang kalau gelap."],
-		["Karani", "Siapa yang kamu maksud?"],
-		["Ez", "Nanti."],
+		["Karani", "Selesai...", "lega"],
+		["Ez", "Gunakan ramuan ini untuk melelehkan kunci pintu berikutnya.", "serius"],
+		["Ez", "Untuk sekarang. Tetap pegang sentermu. Dia lebih sering datang kalau gelap.", "waspada"],
+		["Karani", "Siapa yang kamu maksud?", "cemas"],
+		["Ez", "Nanti.", "serius"],
 	])
 
 func _on_wrong_answer() -> void:
@@ -56,7 +56,7 @@ func _on_wrong_answer() -> void:
 		return
 	GameState.narrative_flags["203_wrong_once"] = true
 	await Dialog.say([
-		["Mbak Asha", "Bukan... bukan itu. Kamu bukan anakku."],
-		["Karani", "Ez, dia pikir aku anaknya?"],
-		["Ez", "Dia nggak melihatmu. Coba lagi."],
+		["Mbak Asha", "Bukan... bukan itu. Kamu bukan anakku.", "pucat"],
+		["Karani", "Ez, dia pikir aku anaknya?", "takut"],
+		["Ez", "Dia nggak melihatmu. Coba lagi.", "serius"],
 	])

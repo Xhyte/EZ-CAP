@@ -13,16 +13,16 @@ func _intro_koridor() -> void:
 	await get_tree().create_timer(0.35).timeout
 	await Dialog.say([
 		["", "Bau besi menyergap. Noda merah menutupi dinding dan lantai koridor."],
-		["Karani", "Ini... bukan cat. Ez, kenapa banyak sekali?"],
-		["Ez", "Jangan dihitung. Jangan sentuh apa-apa."],
+		["Karani", "Ini... bukan cat. Ez, kenapa banyak sekali?", "takut"],
+		["Ez", "Jangan dihitung. Jangan sentuh apa-apa.", "serius"],
 		["", "Bekas telapak tangan memenuhi langit-langit. Di balik beberapa jendela kelas, tangan menempel dari sisi dalam."],
-		["Karani", "Berarti ada yang masih di dalam?"],
-		["Ez", "Aku nggak bilang begitu. Aku juga nggak bilang nggak."],
+		["Karani", "Berarti ada yang masih di dalam?", "cemas"],
+		["Ez", "Aku nggak bilang begitu. Aku juga nggak bilang nggak.", "waspada"],
 		["", "Di ujung koridor berdiri pintu ganda. Dari celahnya hanya terasa dingin."],
-		["Karani", "Itu jalan keluar?"],
-		["Ez", "Itu jalan. Belum tentu keluar. Pintu-pintu kelas ini harus dibuka dulu."],
-		["Karani", "Kenapa harus aku?"],
-		["Ez", "Karena cuma kamu yang masih bisa buka."],
+		["Karani", "Itu jalan keluar?", "cemas"],
+		["Ez", "Itu jalan. Belum tentu keluar. Pintu-pintu kelas ini harus dibuka dulu.", "serius"],
+		["Karani", "Kenapa harus aku?", "takut"],
+		["Ez", "Karena cuma kamu yang masih bisa buka.", "serius"],
 	])
 
 func _pasang_gelap() -> void:
@@ -45,10 +45,10 @@ func _serahkan_topi() -> void:
 	await Dialog.say([
 		["", "Karani mengulurkan ikat kepala itu. Ez menerimanya, lalu memakainya perlahan."],
 		["Ez", "Sudah lama sekali.", "udeng"],
-		["Karani", "Jadi mahasiswa yang terjebak di sini..."],
-		["Ez", "Mereka ikut terseret saat tanah ini diganggu. Dia tidak tahu cara melepaskan mereka."],
-		["Karani", "Apa masih ada yang bisa kita lakukan?"],
-		["Ez", "Kita sudah melakukan yang kita bisa. Sekarang kamu harus keluar."],
+		["Karani", "Jadi mahasiswa yang terjebak di sini...", "sedih"],
+		["Ez", "Mereka ikut terseret saat tanah ini diganggu. Dia tidak tahu cara melepaskan mereka.", "sedih"],
+		["Karani", "Apa masih ada yang bisa kita lakukan?", "cemas"],
+		["Ez", "Kita sudah melakukan yang kita bisa. Sekarang kamu harus keluar.", "serius"],
 	])
 	var suara := AudioStreamPlayer.new()
 	suara.stream = load("res://Sound/Door opening.mp3")
@@ -57,9 +57,9 @@ func _serahkan_topi() -> void:
 	GameState.selesaikan_stage(5)
 	await Dialog.say([
 		["", "Di ujung koridor, terdengar bunyi pintu ganda bergeser. Udara dingin menyusup masuk."],
-		["Karani", "Pintunya terbuka?"],
+		["Karani", "Pintunya terbuka?", "kaget"],
 		["Ez", "Iya. Jangan berhenti di koridor.", "udeng"],
-		["Karani", "Kamu ikut, kan?"],
+		["Karani", "Kamu ikut, kan?", "cemas"],
 		["Ez", "Ayo. Kita lihat dulu.", "udeng_senang"],
 	])
 	show_message("Pintu ganda di ujung koridor sudah terbuka.")

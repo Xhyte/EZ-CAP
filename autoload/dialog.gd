@@ -40,11 +40,16 @@ const EKSPRESI := {
 		"tegang": "Tak_berjudul276_20261125162709",
 		"serius": "Tak_berjudul276_20261125163220",
 		"waspada": "Tak_berjudul276_20261125163239",
+		"sedih": "Tak berjudul276_20261124231614",
+		"marah": "Tak_berjudul276_20261125162709",
 	},
 	"Karani": {
 		"normal": "Kara2_20261126143404",
 		"senyum": "Kara2_20261126143420",
 		"senang": "Kara2_20261126143439",
+		"bingung": "Kara2_20261126143933",
+		"marah": "Kara2_20261126143933",
+		"lega": "Kara2_20261126143520",
 		"datar": "Kara2_20261126143445",
 		"tenang": "Kara2_20261126143520",
 		"tawa": "Kara2_20261126143537",
@@ -58,9 +63,14 @@ const EKSPRESI := {
 	},
 	"Raini": {
 		"normal": "Tak_berjudul278_20261129115528",
+		"sedih": "Tak_berjudul278_20261128155439",
+		"senyum": "Tak_berjudul278_20261128155343",
 	},
 	"Asha": {
 		"normal": "Tak_berjudul277_20261126110531",
+		"pucat": "Tak_berjudul277_20261129112631",
+		"sedih": "Tak_berjudul277_20261129112616",
+		"kaget": "Tak_berjudul277_20261129112600",
 	},
 }
 

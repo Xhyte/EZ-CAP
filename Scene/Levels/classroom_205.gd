@@ -28,10 +28,10 @@ func _intro_ruang() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await Dialog.say([
 		["", "Bangku-bangku disingkirkan ke tepi. Di tengah ruangan ada box batu; beberapa kepingan relief berserakan di lantai."],
-		["Karani", "Ruangan ini sengaja dikosongkan?"],
-		["Ez", "Biar nggak ada tempat sembunyi. Lemari itu satu-satunya."],
-		["Karani", "Ini yang terakhir sebelum pintu ganda?"],
-		["Ez", "Iya. Tapi dia nunggu di sini."],
+		["Karani", "Ruangan ini sengaja dikosongkan?", "bingung"],
+		["Ez", "Biar nggak ada tempat sembunyi. Lemari itu satu-satunya.", "serius"],
+		["Karani", "Ini yang terakhir sebelum pintu ganda?", "cemas"],
+		["Ez", "Iya. Tapi dia nunggu di sini.", "waspada"],
 	])
 
 func _ambil_balok() -> void:
@@ -41,8 +41,8 @@ func _ambil_balok() -> void:
 	balok.visible = false
 	show_message("Sebuah balok batu. Mungkin pas di box itu.")
 	await say_once("205_missing_block", [
-		["Karani", "Ini balok yang hilang?"],
-		["Ez", "Coba pasang di box. Jangan buru-buru."],
+		["Karani", "Ini balok yang hilang?", "bingung"],
+		["Ez", "Coba pasang di box. Jangan buru-buru.", "serius"],
 	])
 
 func _on_box() -> void:
@@ -51,7 +51,7 @@ func _on_box() -> void:
 	else:
 		await say_once("205_box_hint", [
 			["", "Satu slot pada susunan batu itu kosong."],
-			["Ez", "Mulai dari yang hilang."],
+			["Ez", "Mulai dari yang hilang.", "serius"],
 		])
 		puzzle.open()
 
@@ -62,8 +62,8 @@ func _on_solved() -> void:
 		await ItemPopup.tampil([topi_puzzle.kepingan_gambar[p]], "Isi box batu: kepingan relief (%d/9)" % _jumlah_kepingan())
 	await Dialog.say([
 		["", "Box batu terbuka. Di dalamnya terdapat kepingan-kepingan relief."],
-		["Karani", "Jadi ini tempat semua kepingannya."],
-		["Ez", "Kumpulkan semuanya. Lalu coba susun di topi itu."],
+		["Karani", "Jadi ini tempat semua kepingannya.", "senang"],
+		["Ez", "Kumpulkan semuanya. Lalu coba susun di topi itu.", "serius"],
 	])
 	
 func _ambil_kepingan(p: int) -> void:
@@ -75,8 +75,8 @@ func _ambil_kepingan(p: int) -> void:
 		k.visible = false
 	await ItemPopup.tampil([topi_puzzle.kepingan_gambar[p]], "Kepingan relief (%d/9)" % _jumlah_kepingan())
 	await say_once("205_first_shard", [
-		["Karani", "Satu lagi kepingan relief."],
-		["Ez", "Simpan. Kita cari sisanya."],
+		["Karani", "Satu lagi kepingan relief.", "senang"],
+		["Ez", "Simpan. Kita cari sisanya.", "serius"],
 	])
 
 func _jumlah_kepingan() -> int:
@@ -96,8 +96,8 @@ func _on_topi() -> void:
 				jumlah_kepingan += 1
 		if jumlah_kepingan < 9:
 			await say_once("205_topi_incomplete", [
-				["Karani", "Belum semua kepingannya terkumpul."],
-				["Ez", "Cari sisanya dulu. Relief itu harus utuh."],
+				["Karani", "Belum semua kepingannya terkumpul.", "cemas"],
+				["Ez", "Cari sisanya dulu. Relief itu harus utuh.", "serius"],
 			])
 		topi_puzzle.open()
 
@@ -106,16 +106,16 @@ func _on_topi_solved() -> void:
 	await ItemPopup.tampil(topi_puzzle.kepingan_gambar, "Relief yang utuh.", false)
 	await Dialog.say([
 		["", "Kepingan relief akhirnya tersusun menjadi gambar utuh: seorang lelaki tua berdiri menjaga tanah dan bangunan-bangunan di sekelilingnya."],
-		["Karani", "Dia kelihatan sedih. Bukan marah."],
-		["Ez", "Dulu dia yang menjaga tanah ini."],
-		["Karani", "Mbah Yan?"],
-		["Ez", "Orang yang menjaga terlalu lama bisa lupa mana yang dijaga, mana yang dikurung."],
+		["Karani", "Dia kelihatan sedih. Bukan marah.", "sedih"],
+		["Ez", "Dulu dia yang menjaga tanah ini.", "serius"],
+		["Karani", "Mbah Yan?", "cemas"],
+		["Ez", "Orang yang menjaga terlalu lama bisa lupa mana yang dijaga, mana yang dikurung.", "sedih"],
 		["", "Dari celah di balik relief, sebuah ikat kepala tua terjatuh."],
 	])
 	await ItemPopup.tampil([load("res://Assets/topi.png")], "Ikat kepala tua. Tersimpan di balik relief.", true, "Ambil")
 	GameState.punya_topi = true
 	await Dialog.say([
-		["Karani", "Ini punya siapa?"],
-		["Ez", "Nanti kujelaskan. Kita keluar dulu."],
+		["Karani", "Ini punya siapa?", "bingung"],
+		["Ez", "Nanti kujelaskan. Kita keluar dulu.", "serius"],
 	])
 	show_message("Ikat kepala didapat. Keluar dari kelas.")
