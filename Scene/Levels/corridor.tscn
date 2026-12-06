@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://bnfnugn6hn20s" path="res://Sound/door-opening.mp3" id="5_oqre1"]
 [ext_resource type="Script" uid="uid://bji35tyfic1xu" path="res://Scripts/suara_acak.gd" id="6_kb655"]
 [ext_resource type="AudioStream" uid="uid://doxpyy6ooruqq" path="res://Sound/evil-laughing-man.mp3" id="7_5knk2"]
+[ext_resource type="AudioStream" uid="uid://bw7q6jorlcu7q" path="res://Sound/evil-laughing-woman-sound-woman-laugh-sound-effec.mp3" id="8_d2crb"]
 [ext_resource type="Script" uid="uid://dgbnouslw12fv" path="res://Scripts/penampakan.gd" id="9_d2crb"]
 [ext_resource type="Texture2D" uid="uid://d3xki2gnhaw04" path="res://Assets/mbah_solo.png" id="10_vcuc3"]
 
@@ -168,10 +169,10 @@ offset_bottom = 240.0
 
 [node name="SuaraAcak" type="Node" parent="." unique_id=1032686407]
 script = ExtResource("6_kb655")
-suara = Array[AudioStream]([ExtResource("7_5knk2")])
-stage_tiap = Array[int]([4])
-jeda_min = 4.0
-jeda_max = 10.0
+suara = Array[AudioStream]([ExtResource("7_5knk2"), ExtResource("8_d2crb")])
+stage_tiap = Array[int]([1, 3])
+jeda_min = 1.0
+jeda_max = 5.0
 
 [node name="Penampakan1" type="Control" parent="." unique_id=572484930]
 anchors_preset = 0
@@ -198,4 +199,3 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
-mouse_filter = 2
