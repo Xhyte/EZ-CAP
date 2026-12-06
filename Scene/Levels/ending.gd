@@ -1,4 +1,5 @@
 extends Control
+@export var musik: AudioStream
 
 func _ready() -> void:
 	var title: Label = $Label
@@ -19,6 +20,9 @@ func _ready() -> void:
 		["Ez", "Cepat pergi sekarang!", "marah"],
 	])
 
+	ending_image.show()
+	if musik:
+		Music.play(musik, -12.0)
 	ending_image.show()
 	await Dialog.say([
 		["", "Kara berlari menuju pintu dengan perasaan sedih dan terpukul"],

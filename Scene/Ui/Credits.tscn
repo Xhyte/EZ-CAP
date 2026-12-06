@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://5dc2oepqotfu"]
 
 [ext_resource type="Script" uid="uid://bd7ef8rqo7dii" path="res://Scene/Ui/credits.gd" id="1_7bynr"]
+[ext_resource type="AudioStream" uid="uid://bojii1ayflhwh" path="res://Sound/no-copyright-music-broken-piano-horror-music-royalty-free-music-vivek-abhishek.mp3" id="2_cf2j4"]
 
 [node name="Control" type="Control" unique_id=388544833]
 layout_mode = 3
@@ -10,6 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7bynr")
+musik = ExtResource("2_cf2j4")
 
 [node name="CreditsText" type="Label" parent="." unique_id=2001628680]
 layout_mode = 1
@@ -19,35 +21,45 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "EZ CAP
 
-
 Sebuah game horor point-and-click
-oleh Kelompok SSK
-
+oleh Kelompok SSK (Suka Suka Kami)
 
 Seni & Desain Visual
-Naura
-Dinthani
+Naura Aziza Nurhanifa (124140072)
+Dintani Metha Hamdi (124140116)
 
 Pemrograman
-Naufal
-Qinthafa
-
+Muhammad Naufal Ramadhan (124140160)
+Qinthafa Treza Aimar (124140155)
 
 Dibuat dengan Godot Engine 4
-
-
 
 Terima kasih kepada
 Dosen dan asisten pengampu
 Teman-teman yang sudah mencoba dan memberi masukan
 Dan kamu, yang sudah berhasil keluar
 
-
 Teknologi Game
 Teknik Informatika
 Institut Teknologi Sumatera
 2026
 
+Sounds:
+
+Dialog Sound: Digital Text Sound Effect 2 - Movie & Game Sounds
+Click sound: Click Sound Effects - Creator Assets
+Skill check sound: Click Sound Effects - Creator Assets
+
+Main Menu song: Mystery Documentary Background Music No Copyright - John Doe (LVKEHOUSE)
+Ending song: Broken Piano - Vivek Abhishek
+
+Jumpscare: 
+Evil Laughing Man Sound Effect - Distorted Room
+Piercing,Wav - 99Sounds
+
+Door sound: 
+-Resident Evil
+-Smashing Door - Awesome Gfx Gaming Sound
 
 Terima kasih sudah bermain."
 horizontal_alignment = 1

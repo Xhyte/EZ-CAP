@@ -16,8 +16,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_u1j2d")
-eye_posisi = Array[Rect2]([Rect2(465, 342, 1021, 895.893), Rect2(915, -94, 1225.19, 1002.892), Rect2(580, 1157, 1225.19, 1002.893), Rect2(1451, 228, 1021, 895.893), Rect2(1485, -437, 2208.667, 2233.417)])
-eye_rotasi = Array[float]([0.0, -294.0, -66.5, 136.1, 96.8])
+eye_posisi = Array[Rect2]([Rect2(244, 1274, 2208.667, 2233.417), Rect2(-65, 404, 1225.19, 2233.417), Rect2(580, 1157, 1225.19, 1002.893), Rect2(166, -199, 2208.667, 2233.417), Rect2(1485, -437, 2208.667, 2233.417)])
+eye_rotasi = Array[float]([-72.1, -14.3, -66.5, 16.8, 96.8])
 suara_dekat = Array[AudioStream]([ExtResource("2_i1oxd")])
 
 [node name="Room" type="TextureRect" parent="." unique_id=1654650445]
@@ -36,13 +36,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1485.0
-offset_top = -437.0
-offset_right = 1773.6672
-offset_bottom = 716.4175
+offset_left = 166.0
+offset_top = -199.0
+offset_right = 454.66724
+offset_bottom = 954.4175
 grow_horizontal = 2
 grow_vertical = 2
-rotation = 1.6894788
+rotation = 0.2932153
 texture = ExtResource("3_8uj2f")
 expand_mode = 1
 stretch_mode = 5
@@ -98,9 +98,6 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0.33333334)
 
-[node name="Skillcheck" parent="." unique_id=1604804090 instance=ExtResource("3_c1mcc")]
-layout_mode = 1
-
 [node name="MessageLabel" type="Label" parent="." unique_id=42268558]
 layout_mode = 1
 anchors_preset = -1
@@ -108,12 +105,15 @@ anchor_left = 0.5
 anchor_top = 0.91300005
 anchor_right = 0.53800005
 anchor_bottom = 1.0
-offset_left = -69.0
-offset_top = -521.04004
-offset_right = -11.960083
-offset_bottom = -509.0
+offset_left = -128.0
+offset_top = -277.04004
+offset_right = 69.03992
+offset_bottom = -212.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="Skillcheck" parent="." unique_id=1604804090 instance=ExtResource("3_c1mcc")]
+layout_mode = 1
 
 [node name="Footsteps" type="AudioStreamPlayer2D" parent="." unique_id=1502593549]
 stream = ExtResource("5_pxyhb")

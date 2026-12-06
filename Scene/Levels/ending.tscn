@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6t56m3imcnjq"]
 
 [ext_resource type="Script" uid="uid://clsa5hl3m8wsw" path="res://Scene/Levels/ending.gd" id="1_883yr"]
+[ext_resource type="AudioStream" uid="uid://bojii1ayflhwh" path="res://Sound/no-copyright-music-broken-piano-horror-music-royalty-free-music-vivek-abhishek.mp3" id="2_2o73c"]
 [ext_resource type="Texture2D" uid="uid://md7nq8ikfsns" path="res://Assets/scene_ending.png" id="2_scene_ending"]
 
 [node name="ending" type="Control" unique_id=345941230]
@@ -11,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_883yr")
+musik = ExtResource("2_2o73c")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=82253459]
 layout_mode = 1

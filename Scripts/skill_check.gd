@@ -8,13 +8,18 @@ signal finished(success: bool)
 @export var duration := 1.4          # detik untuk satu putaran penuh
 @export var zone_degrees := 40.0     # lebar zona sukses (derajat)
 @export var ring_radius := 110.0
+@export var suara_kena: AudioStream = preload("res://Sound/skill-click-sound.mp3")
+var _sfx := AudioStreamPlayer.new()
 
 var active := false
-var progress := 0.0                  # 0..1 putaran
-var zone_start := 0.0                # posisi awal zona, 0..1 putaran
+var progress := 0.0           
+var zone_start := 0.0       
 
 func _ready() -> void:
 	visible = false
+	_sfx.stream = suara_kena
+	_sfx.volume_db = -6.0
+	add_child(_sfx)
 
 func start() -> void:
 	zone_start = randf_range(0.30, 0.85)   # zona acak, tidak terlalu dekat awal
@@ -49,6 +54,9 @@ func _input(event: InputEvent) -> void:
 func _resolve(success: bool) -> void:
 	active = false
 	visible = false
+	if success and _sfx.stream:
+		_sfx.pitch_scale = randf_range(1.3, 1.5)
+		_sfx.play()
 	finished.emit(success)
 
 func _draw() -> void:

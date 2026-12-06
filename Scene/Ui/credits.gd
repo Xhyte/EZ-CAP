@@ -2,11 +2,14 @@ extends Control
 
 @onready var credits_text: Label = $CreditsText
 
-const SCROLL_SPEED := 50.0
+@export var scroll_speed := 30.0      # makin kecil makin pelan
+@export var musik: AudioStream
 
 func _ready() -> void:
 		credits_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-
+		if musik:
+			Music.play(musik)
+			
 		await get_tree().process_frame
 		var viewport_size := get_viewport_rect().size
 
@@ -17,7 +20,7 @@ func _ready() -> void:
 		credits_text.size.y = credits_text.get_combined_minimum_size().y
 
 		var end_y := -credits_text.size.y
-		var duration := (viewport_size.y + credits_text.size.y) / SCROLL_SPEED
+		var duration := (viewport_size.y + credits_text.size.y) / scroll_speed
 
 		var tween := create_tween()
 		tween.set_trans(Tween.TRANS_LINEAR)
